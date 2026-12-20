@@ -1,0 +1,48 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+backend:
+  name: github
+  repo: vyrolol/oryv-tiers
+  auth_methods:
+    - token
+
+locale: de
+
+collections:
+  - name: players
+    label: Spieler-Rangliste
+    label_singular: Spieler
+    description: Spieler hinzufügen, entfernen und ihre ORYV-Tiers festlegen.
+    file: data/players.json
+    identifier_field: name
+    fields:
+      - { name: name, label: Minecraft-Name, widget: string }
+      - name: crystal
+        label: Crystal Tier
+        widget: select
+        options: [HT1, LT1, HT2, LT2, HT3, LT3, HT4, LT4, HT5, LT5, Unranked]
+        default: Unranked
+      - name: sword
+        label: Sword Tier
+        widget: select
+        options: [HT1, LT1, HT2, LT2, HT3, LT3, HT4, LT4, HT5, LT5, Unranked]
+        default: Unranked
+      - name: axe
+        label: Axe Tier
+        widget: select
+        options: [HT1, LT1, HT2, LT2, HT3, LT3, HT4, LT4, HT5, LT5, Unranked]
+        default: Unranked
+      - name: pot
+        label: Pot Tier
+        widget: select
+        options: [HT1, LT1, HT2, LT2, HT3, LT3, HT4, LT4, HT5, LT5, Unranked]
+        default: Unranked
+      - name: uhc
+        label: UHC Tier
+        widget: select
+        options: [HT1, LT1, HT2, LT2, HT3, LT3, HT4, LT4, HT5, LT5, Unranked]
+        default: Unranked
+      - name: mace
+        label: Mace Tier
+        widget: select
+        options: [HT1, LT1, HT2, LT2, HT3, LT3, HT4, LT4, HT5, LT5, Unranked]
+        default: Unranked
