@@ -84,5 +84,16 @@
     "mace": "Unranked",
     "smp": "Unranked",
     "nethpot": "Unranked"
+  },
+  {
+    "name": "rainfroq",
+    "crystal": "LT3",
+    "sword": "Unranked",
+    "axe": "Unranked",
+    "pot": "Unranked",
+    "uhc": "Unranked",
+    "mace": "Unranked",
+    "smp": "Unranked",
+    "nethpot": "Unranked"
   }
 ]
