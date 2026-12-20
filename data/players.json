@@ -17,7 +17,9 @@
     "axe": "LT3",
     "pot": "HT3",
     "uhc": "LT3",
-    "mace": "HT5"
+    "mace": "HT5",
+    "smp": "LT4",
+    "nethpot": "LT3"
   },
   {
     "name": "cihbank",
