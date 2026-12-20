@@ -7,5 +7,14 @@
     "pot": "LT3",
     "uhc": "LT3",
     "mace": "HT4"
+  },
+  {
+    "name": "D4VIII",
+    "crystal": "LT5",
+    "sword": "LT2",
+    "axe": "LT3",
+    "pot": "HT3",
+    "uhc": "LT3",
+    "mace": "HT5"
   }
 ]
