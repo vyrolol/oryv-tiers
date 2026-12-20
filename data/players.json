@@ -1,1 +1,11 @@
-[]
+[
+  {
+    "name": "VyroTV",
+    "crystal": "HT2",
+    "sword": "HT3",
+    "axe": "HT2",
+    "pot": "LT3",
+    "uhc": "LT3",
+    "mace": "HT4"
+  }
+]
