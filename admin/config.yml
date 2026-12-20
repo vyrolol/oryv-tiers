@@ -7,6 +7,9 @@ backend:
 
 locale: de
 
+media_folder: "uploads"
+public_folder: "/oryv-tiers/uploads"
+
 collections:
   - name: players
     label: Spieler-Rangliste
