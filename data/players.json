@@ -51,5 +51,16 @@
     "mace": "Unranked",
     "smp": "Unranked",
     "nethpot": "Unranked"
+  },
+  {
+    "name": "Smashback14",
+    "crystal": "HT5",
+    "sword": "LT4",
+    "axe": "HT5",
+    "pot": "LT5",
+    "uhc": "LT3",
+    "mace": "Unranked",
+    "smp": "Unranked",
+    "nethpot": "Unranked"
   }
 ]
