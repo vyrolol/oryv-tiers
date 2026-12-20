@@ -268,5 +268,32 @@
     "nethpot": "Unranked",
     "nethpot_status": "standard",
     "nethpot_peak": "Unranked"
+  },
+  {
+    "name": "TriDanYT",
+    "crystal": "Unranked",
+    "crystal_status": "standard",
+    "crystal_peak": "Unranked",
+    "sword": "Unranked",
+    "sword_status": "standard",
+    "sword_peak": "Unranked",
+    "axe": "Unranked",
+    "axe_status": "standard",
+    "axe_peak": "Unranked",
+    "pot": "LT3",
+    "pot_status": "standard",
+    "pot_peak": "Unranked",
+    "uhc": "Unranked",
+    "uhc_status": "standard",
+    "uhc_peak": "Unranked",
+    "mace": "Unranked",
+    "mace_status": "standard",
+    "mace_peak": "Unranked",
+    "smp": "Unranked",
+    "smp_status": "standard",
+    "smp_peak": "Unranked",
+    "nethpot": "Unranked",
+    "nethpot_status": "standard",
+    "nethpot_peak": "Unranked"
   }
 ]
