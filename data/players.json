@@ -29,5 +29,16 @@
     "pot": "Unranked",
     "uhc": "Unranked",
     "mace": "HT5"
+  },
+  {
+    "name": "Niruki",
+    "crystal": "Unranked",
+    "sword": "Unranked",
+    "axe": "Unranked",
+    "pot": "Unranked",
+    "uhc": "Unranked",
+    "mace": "Unranked",
+    "smp": "Unranked",
+    "nethpot": "Unranked"
   }
 ]
