@@ -62,5 +62,16 @@
     "mace": "Unranked",
     "smp": "Unranked",
     "nethpot": "Unranked"
+  },
+  {
+    "name": "SolarOrc",
+    "crystal": "Unranked",
+    "sword": "HT5",
+    "axe": "Unranked",
+    "pot": "Unranked",
+    "uhc": "Unranked",
+    "mace": "Unranked",
+    "smp": "Unranked",
+    "nethpot": "Unranked"
   }
 ]
