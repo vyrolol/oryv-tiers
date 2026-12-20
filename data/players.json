@@ -6,7 +6,9 @@
     "axe": "HT2",
     "pot": "LT3",
     "uhc": "LT3",
-    "mace": "HT4"
+    "mace": "HT4",
+    "smp": "LT4",
+    "nethpot": "HT4"
   },
   {
     "name": "D4VIII",
