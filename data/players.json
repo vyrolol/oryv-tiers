@@ -16,5 +16,14 @@
     "pot": "HT3",
     "uhc": "LT3",
     "mace": "HT5"
+  },
+  {
+    "name": "cihbank",
+    "crystal": "HT5",
+    "sword": "LT5",
+    "axe": "Unranked",
+    "pot": "Unranked",
+    "uhc": "Unranked",
+    "mace": "HT5"
   }
 ]
