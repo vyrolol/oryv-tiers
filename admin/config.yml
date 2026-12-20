@@ -14,7 +14,7 @@ collections:
   - name: players
     label: Spieler-Rangliste
     label_singular: Spieler
-    description: Spieler hinzufügen, entfernen und ihre ORYV-Tiers festlegen.
+    description: Spieler hinzufügen, entfernen und ihre Tiers für alle acht Spielmodi festlegen. Punkte und Overall Title werden automatisch auf der Webseite berechnet.
     file: data/players.json
     identifier_field: name
     fields:
@@ -46,6 +46,16 @@ collections:
         default: Unranked
       - name: mace
         label: Mace Tier
+        widget: select
+        options: [HT1, LT1, HT2, LT2, HT3, LT3, HT4, LT4, HT5, LT5, Unranked]
+        default: Unranked
+      - name: smp
+        label: SMP Tier
+        widget: select
+        options: [HT1, LT1, HT2, LT2, HT3, LT3, HT4, LT4, HT5, LT5, Unranked]
+        default: Unranked
+      - name: nethpot
+        label: NethPot Tier
         widget: select
         options: [HT1, LT1, HT2, LT2, HT3, LT3, HT4, LT4, HT5, LT5, Unranked]
         default: Unranked
