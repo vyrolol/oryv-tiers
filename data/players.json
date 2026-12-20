@@ -349,5 +349,32 @@
     "nethpot": "Unranked",
     "nethpot_status": "standard",
     "nethpot_peak": "Unranked"
+  },
+  {
+    "name": "dinopro222",
+    "crystal": "HT5",
+    "crystal_status": "standard",
+    "crystal_peak": "Unranked",
+    "sword": "HT4",
+    "sword_status": "standard",
+    "sword_peak": "Unranked",
+    "axe": "LT3",
+    "axe_status": "standard",
+    "axe_peak": "Unranked",
+    "pot": "Unranked",
+    "pot_status": "standard",
+    "pot_peak": "Unranked",
+    "uhc": "LT3",
+    "uhc_status": "peak",
+    "uhc_peak": "HT3",
+    "mace": "Unranked",
+    "mace_status": "standard",
+    "mace_peak": "Unranked",
+    "smp": "Unranked",
+    "smp_status": "standard",
+    "smp_peak": "Unranked",
+    "nethpot": "Unranked",
+    "nethpot_status": "standard",
+    "nethpot_peak": "Unranked"
   }
 ]
