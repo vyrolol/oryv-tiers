@@ -6,19 +6,46 @@
   <meta name="theme-color" content="#090711">
   <title>ORYV TIERS</title>
   <style>
-    :root{color-scheme:dark;--bg:#090711;--panel:#13101f;--panel2:#1a1529;--line:#302344;--purple:#a855f7;--pink:#ec4899;--muted:#a79ab8;--text:#f7f1ff}
-    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b1760 0,transparent 48%),var(--bg);color:var(--text);font:16px/1.5 Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
-    .wrap{width:min(1050px,calc(100% - 32px));margin:auto;padding:38px 0 60px}
-    header{text-align:center;padding:35px 0 28px}.eyebrow{color:#d8b4fe;font-size:12px;letter-spacing:4px;font-weight:800}
+    :root{color-scheme:dark;--bg:#090711;--panel:#13101f;--line:#302344;--purple:#a855f7;--pink:#ec4899;--muted:#a79ab8;--text:#f7f1ff}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b1760 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
+    .wrap{width:min(1500px,calc(100% - 32px));margin:auto;padding:34px 0 60px}
+    header{text-align:center;padding:35px 0 28px}
+    .eyebrow{color:#d8b4fe;font-size:12px;letter-spacing:4px;font-weight:800}
     h1{font-size:clamp(42px,8vw,76px);line-height:1;margin:13px 0;background:linear-gradient(100deg,#c084fc,#f0abfc,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:950;letter-spacing:-3px}
-    .sub{color:var(--muted);margin:0}.topline{height:1px;background:linear-gradient(90deg,transparent,var(--purple),var(--pink),transparent);margin:24px 0 30px}
+    .sub{color:var(--muted);margin:0}
+    .topline{height:1px;background:linear-gradient(90deg,transparent,var(--purple),var(--pink),transparent);margin:24px 0 30px}
     .toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
-    .count{color:var(--muted);font-size:13px}.select{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 14px;color:var(--text);font:inherit;min-width:170px}
-    .tablebox{background:linear-gradient(145deg,#171124,#100d19);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 20px 70px #0006}
-    table{width:100%;border-collapse:collapse}th{text-align:left;color:#bba8cf;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;padding:16px 20px;background:#ffffff06}
-    td{padding:16px 20px;border-top:1px solid #ffffff0d}tbody tr:hover{background:#ffffff08}.place{color:#d8b4fe;font-weight:900;width:70px}.player{font-weight:750}.tier{display:inline-flex;align-items:center;justify-content:center;min-width:58px;padding:5px 11px;border-radius:8px;background:#7e22ce26;border:1px solid #a855f755;color:#e9d5ff;font-weight:900;font-size:13px}
-    .empty{text-align:center;color:var(--muted);padding:48px 20px}.footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#82748f;font-size:12px;margin-top:18px}.footer a{color:#c084fc;text-decoration:none}.footer a:hover{color:#f0abfc}
-    @media(max-width:600px){.wrap{width:calc(100% - 20px);padding-top:16px}th,td{padding:13px 10px}th:last-child,td:last-child{padding-right:12px}.place{width:42px}.toolbar{align-items:stretch}.select{width:100%}}
+    .count{color:var(--muted);font-size:13px}
+    .tablebox{background:linear-gradient(145deg,#171124,#100d19);border:1px solid var(--line);border-radius:18px;overflow:auto;box-shadow:0 20px 70px #0006}
+    table{width:100%;min-width:1180px;border-collapse:collapse}
+    th{text-align:center;color:#bba8cf;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:15px 9px;background:#ffffff06;white-space:nowrap}
+    th:nth-child(2){text-align:left}
+    td{padding:13px 9px;border-top:1px solid #ffffff0d;text-align:center;white-space:nowrap}
+    tbody tr:hover{background:#ffffff08}
+    .place{font-weight:950;width:58px;font-size:17px}
+    .place.gold{color:#facc15}.place.silver{color:#cbd5e1}.place.bronze{color:#cd7f32}
+    .player-cell{text-align:left;min-width:170px}
+    .player{display:flex;align-items:center;gap:10px;font-weight:800}
+    .head{width:36px;height:36px;image-rendering:pixelated;border-radius:7px;background:#ffffff10}
+    .tier{display:inline-flex;align-items:center;justify-content:center;min-width:48px;padding:5px 7px;border-radius:7px;border:1px solid;font-weight:950;font-size:12px}
+    .tier-HT1{color:#ff5555;background:#ff55551a;border-color:#ff555566}
+    .tier-LT1{color:#ff884d;background:#ff884d1a;border-color:#ff884d66}
+    .tier-HT2{color:#ffb347;background:#ffb3471a;border-color:#ffb34766}
+    .tier-LT2{color:#ffe066;background:#ffe0661a;border-color:#ffe06666}
+    .tier-HT3{color:#a3e635;background:#a3e6351a;border-color:#a3e63566}
+    .tier-LT3{color:#4ade80;background:#4ade801a;border-color:#4ade8066}
+    .tier-HT4{color:#2dd4bf;background:#2dd4bf1a;border-color:#2dd4bf66}
+    .tier-LT4{color:#38bdf8;background:#38bdf81a;border-color:#38bdf866}
+    .tier-HT5{color:#60a5fa;background:#60a5fa1a;border-color:#60a5fa66}
+    .tier-LT5{color:#a78bfa;background:#a78bfa1a;border-color:#a78bfa66}
+    .tier-Unranked{color:#a79ab8;background:#a79ab81a;border-color:#a79ab855}
+    .points{font-weight:950;color:#f0abfc;font-variant-numeric:tabular-nums}
+    .title{display:inline-block;padding:6px 9px;border-radius:8px;background:linear-gradient(100deg,#7e22ce33,#ec489933);border:1px solid #c084fc55;color:#f0d7ff;font-size:11px;font-weight:900}
+    .empty{text-align:center;color:var(--muted);padding:48px 20px}
+    .footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#82748f;font-size:12px;margin-top:18px}
+    .footer a{color:#c084fc;text-decoration:none}.footer a:hover{color:#f0abfc}
+    @media(max-width:600px){.wrap{width:calc(100% - 20px);padding-top:16px}header{padding-top:25px}.tablebox{border-radius:12px}}
   </style>
 </head>
 <body>
@@ -26,40 +53,54 @@
     <header>
       <div class="eyebrow">OFFICIAL COMMUNITY RANKINGS</div>
       <h1>ORYV TIERS</h1>
-      <p class="sub">Die offiziellen, selbst verwalteten ORYVCPVP-Spieler-Tiers.</p>
+      <p class="sub">Das gemeinsame Overall-Leaderboard der ORYVCPVP-Community.</p>
     </header>
     <div class="topline"></div>
     <section class="toolbar">
       <div class="count" id="count">Lade Rangliste …</div>
-      <select class="select" id="mode" aria-label="Spielmodus auswählen">
-        <option value="crystal">Crystal</option><option value="sword">Sword</option><option value="axe">Axe</option><option value="pot">Pot</option><option value="uhc">UHC</option><option value="mace">Mace</option>
-      </select>
+      <div class="count">8 Spielmodi · Punkte werden automatisch berechnet</div>
     </section>
     <div class="tablebox">
       <table>
-        <thead><tr><th>Platz</th><th>Spieler</th><th>Tier</th></tr></thead>
-        <tbody id="ranking"><tr><td colspan="3" class="empty">Rangliste wird geladen …</td></tr></tbody>
+        <thead><tr>
+          <th>Platz</th><th>Spieler</th><th>Crystal</th><th>Sword</th><th>Axe</th><th>Pot</th><th>UHC</th><th>Mace</th><th>SMP</th><th>NethPot</th><th>Punkte</th><th>Overall Title</th>
+        </tr></thead>
+        <tbody id="ranking"><tr><td colspan="12" class="empty">Rangliste wird geladen …</td></tr></tbody>
       </table>
     </div>
     <div class="footer"><span>ORYVCPVP · Custom Tierlist</span><a href="./admin/">Admin-Bereich ↗</a></div>
   </main>
   <script>
-    const tierOrder = ['HT1','LT1','HT2','LT2','HT3','LT3','HT4','LT4','HT5','LT5','Unranked'];
-    const labels = {crystal:'Crystal',sword:'Sword',axe:'Axe',pot:'Pot',uhc:'UHC',mace:'Mace'};
-    const modeSelect = document.getElementById('mode');
-    let players = [];
-    function render(){
-      const mode = modeSelect.value;
-      const rows = players.filter(p => p[mode] && p[mode] !== 'Unranked')
-        .sort((a,b) => tierOrder.indexOf(a[mode]) - tierOrder.indexOf(b[mode]) || a.name.localeCompare(b.name,'de'));
-      document.getElementById('count').textContent = rows.length + ' gerankte Spieler · ' + labels[mode];
-      const body = document.getElementById('ranking');
-      if(!rows.length){body.innerHTML='<tr><td colspan="3" class="empty">Noch keine Spieler eingetragen. Die Rangliste wird vom ORYV-Team gepflegt.</td></tr>';return;}
-      body.innerHTML = rows.map((p,i) => '<tr><td class="place">#'+(i+1)+'</td><td class="player">'+escapeHtml(p.name)+'</td><td><span class="tier">'+escapeHtml(p[mode])+'</span></td></tr>').join('');
+    const modes = ['crystal','sword','axe','pot','uhc','mace','smp','nethpot'];
+    const tierPoints = {'LT5':1,'HT5':2,'LT4':3,'HT4':4,'LT3':6,'HT3':10,'LT2':20,'HT2':30,'LT1':45,'HT1':60,'Unranked':0};
+    function getTitle(points){
+      if(points>=400)return 'Combat Grandmaster';
+      if(points>=250)return 'Combat Master';
+      if(points>=100)return 'Combat Ace';
+      if(points>=50)return 'Combat Specialist';
+      if(points>=20)return 'Combat Cadet';
+      if(points>=10)return 'Combat Novice';
+      return 'Rookie';
     }
-    function escapeHtml(value){return String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-    modeSelect.addEventListener('change',render);
-    fetch('./data/players.json').then(r=>{if(!r.ok)throw new Error('Daten nicht gefunden');return r.json();}).then(data=>{players=Array.isArray(data)?data:[];render();}).catch(()=>{document.getElementById('count').textContent='Rangliste konnte nicht geladen werden';document.getElementById('ranking').innerHTML='<tr><td colspan="3" class="empty">Die Rangliste ist gerade nicht verfügbar.</td></tr>';});
+    function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+    function safeTier(value){return tierPoints[value]===undefined?'Unranked':value;}
+    function render(players){
+      const rows=players.map(p=>{
+        const tiers=modes.map(mode=>safeTier(p[mode]));
+        const points=tiers.reduce((sum,tier)=>sum+tierPoints[tier],0);
+        return {...p,tiers,points,title:getTitle(points)};
+      }).sort((a,b)=>b.points-a.points||String(a.name||'').localeCompare(String(b.name||''),'de'));
+      document.getElementById('count').textContent=rows.length+' Spieler in der Overall-Rangliste';
+      const body=document.getElementById('ranking');
+      if(!rows.length){body.innerHTML='<tr><td colspan="12" class="empty">Noch keine Spieler eingetragen. Die Rangliste wird vom ORYV-Team gepflegt.</td></tr>';return;}
+      body.innerHTML=rows.map((p,i)=>{
+        const placeClass=i===0?'gold':i===1?'silver':i===2?'bronze':'';
+        const cells=p.tiers.map(tier=>'<td><span class="tier tier-'+tier+'">'+tier+'</span></td>').join('');
+        const head='https://mc-heads.net/avatar/'+encodeURIComponent(String(p.name||''))+'/64';
+        return '<tr><td class="place '+placeClass+'">#'+(i+1)+'</td><td class="player-cell"><div class="player"><img class="head" src="'+head+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span>'+escapeHtml(p.name)+'</span></div></td>'+cells+'<td class="points">'+p.points+'</td><td><span class="title">'+p.title+'</span></td></tr>';
+      }).join('');
+    }
+    fetch('./data/players.json').then(r=>{if(!r.ok)throw new Error('Daten nicht gefunden');return r.json();}).then(data=>render(Array.isArray(data)?data:[])).catch(()=>{document.getElementById('count').textContent='Rangliste konnte nicht geladen werden';document.getElementById('ranking').innerHTML='<tr><td colspan="12" class="empty">Die Rangliste ist gerade nicht verfügbar.</td></tr>';});
   </script>
 </body>
 </html>
