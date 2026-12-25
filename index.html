@@ -82,7 +82,8 @@
     .profile-head{width:clamp(74px,10vw,112px);height:clamp(74px,10vw,112px);image-rendering:pixelated;border-radius:15px;border:2px solid #c084fc;box-shadow:0 0 35px #a855f766;margin-top:12px;background:#ffffff10;z-index:1}
     .profile-name{font-size:clamp(23px,3vw,38px);font-weight:1000;letter-spacing:.5px;margin:9px 0 0;z-index:1}
     .profile-title{margin-top:12px;padding:8px 18px;border:1px solid #c084fc88;border-radius:999px;background:linear-gradient(100deg,#7e22ce55,#ec489944);color:#f0d7ff;font-size:clamp(12px,1.5vw,16px);font-weight:950;box-shadow:0 0 24px #a855f722;z-index:1}
-    .profile-points{margin-top:7px;color:#c4b5d0;font-size:12px;z-index:1}
+    .profile-placement{margin-top:8px;color:#e9d5ff;font-size:13px;font-weight:900;z-index:1}
+    .profile-points{margin-top:5px;color:#c4b5d0;font-size:12px;z-index:1}
     .profile-tiers{width:100%;margin-top:auto;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;z-index:1}
     .profile-tier{min-width:0;text-align:center;padding:10px 4px 9px;border:1px solid #ffffff18;background:#ffffff08;border-radius:11px}
     .profile-tier-name{font-size:10px;color:#bba8cf;font-weight:900;letter-spacing:.5px;margin-bottom:8px}
@@ -148,6 +149,7 @@
       <img class="profile-head" id="profileHead" src="" alt="Spielerkopf">
       <div class="profile-name" id="profileName"></div>
       <div class="profile-title" id="profileTitle"></div>
+      <div class="profile-placement" id="profilePlacement"></div>
       <div class="profile-points" id="profilePoints"></div>
       <div class="profile-tiers" id="profileTiers"></div>
     </section>
@@ -210,18 +212,20 @@
       });
       if(activeMode==='overall'){
         rows.sort((a,b)=>b.points-a.points||String(a.name||'').localeCompare(String(b.name||''),'de'));
+        rows.forEach((p,i)=>{p.rank=i>0&&p.points===rows[i-1].points?rows[i-1].rank:i+1;});
         document.getElementById('viewTitle').textContent='Overall Tierlist';
         document.getElementById('tableHead').innerHTML='<tr><th>Platz</th><th>Spieler</th><th>Crystal</th><th>Sword</th><th>Bow</th><th>Axe</th><th>Pot</th><th>UHC</th><th>Mace</th><th>SMP</th><th>NethPot</th><th>Punkte</th><th>Overall Title</th></tr>';
         document.querySelector('table').style.minWidth='1180px';
         document.getElementById('count').textContent=rows.length+' Spieler · Gesamtpunkte';
         document.getElementById('ranking').innerHTML=rows.length?rows.map((p,i)=>{
-          const placeClass=i===0?'gold':i===1?'silver':i===2?'bronze':'';
+          const placeClass=p.rank===1?'gold':p.rank===2?'silver':p.rank===3?'bronze':'';
           const cells=p.tierInfo.map(item=>tierCell(item,false)).join('');
           const head=playerHeadUrl(p.name);
-          return '<tr><td class="place '+placeClass+'">#'+(i+1)+'</td><td class="player-cell">'+playerCell(p,head)+'</td>'+cells+'<td class="points">'+p.points+'</td><td><span class="title '+titleClass(p.title)+'" data-tooltip="'+escapeHtml(titleTooltip(p.title))+'">'+p.title+'</span></td></tr>';
+          return '<tr><td class="place '+placeClass+'">#'+p.rank+'</td><td class="player-cell">'+playerCell(p,head)+'</td>'+cells+'<td class="points">'+p.points+'</td><td><span class="title '+titleClass(p.title)+'" data-tooltip="'+escapeHtml(titleTooltip(p.title))+'">'+p.title+'</span></td></tr>';
         }).join(''):'<tr><td colspan="13" class="empty">Keine Spieler gefunden.</td></tr>';
       }else{
         rows.sort((a,b)=>tierPoints[b.tierInfo[modes.indexOf(activeMode)].effectiveTier]-tierPoints[a.tierInfo[modes.indexOf(activeMode)].effectiveTier]||String(a.name||'').localeCompare(String(b.name||''),'de'));
+        rows.forEach((p,i)=>{const score=tierPoints[p.tierInfo[modes.indexOf(activeMode)].effectiveTier];const previous=i>0?tierPoints[rows[i-1].tierInfo[modes.indexOf(activeMode)].effectiveTier]:null;p.rank=i>0&&score===previous?rows[i-1].rank:i+1;});
         document.getElementById('viewTitle').textContent=modeNames[activeMode]+' Tierlist';
         document.getElementById('tableHead').innerHTML='<tr><th>Platz</th><th>Spieler</th><th>'+modeNames[activeMode]+' Tier</th><th>Punkte</th></tr>';
         document.querySelector('table').style.minWidth='620px';
@@ -229,9 +233,9 @@
         document.getElementById('ranking').innerHTML=rows.length?rows.map((p,i)=>{
           const info=getTierInfo(p,activeMode);
           const score=tierPoints[info.effectiveTier];
-          const placeClass=i===0?'gold':i===1?'silver':i===2?'bronze':'';
+          const placeClass=p.rank===1?'gold':p.rank===2?'silver':p.rank===3?'bronze':'';
           const head=playerHeadUrl(p.name);
-          return '<tr><td class="place '+placeClass+'">#'+(i+1)+'</td><td class="player-cell">'+playerCell(p,head)+'</td>'+tierCell(info,true)+'<td class="points">'+score+'</td></tr>';
+          return '<tr><td class="place '+placeClass+'">#'+p.rank+'</td><td class="player-cell">'+playerCell(p,head)+'</td>'+tierCell(info,true)+'<td class="points">'+score+'</td></tr>';
         }).join(''):'<tr><td colspan="4" class="empty">Keine Spieler gefunden.</td></tr>';
       }
       document.querySelectorAll('.mode-btn').forEach(button=>button.classList.toggle('active',button.dataset.mode===activeMode));
@@ -286,6 +290,10 @@
       titleElement.textContent=playerTitle;
       titleElement.className='profile-title '+titleClass(playerTitle);
       titleElement.dataset.tooltip=titleTooltip(playerTitle);
+      const overallScores=allPlayers.map(p=>({name:p.name,points:modes.reduce((sum,mode)=>sum+tierPoints[getTierInfo(p,mode).tier],0)})).sort((a,b)=>b.points-a.points||String(a.name||'').localeCompare(String(b.name||''),'de'));
+      const playerIndex=overallScores.findIndex(p=>p.name===player.name);
+      const profileRank=playerIndex<0?'-':(playerIndex>0&&overallScores[playerIndex].points===overallScores[playerIndex-1].points?overallScores.findIndex(p=>p.points===overallScores[playerIndex].points)+1:playerIndex+1);
+      document.getElementById('profilePlacement').textContent='Platzierung: #'+profileRank;
       document.getElementById('profilePoints').textContent=total+' Overall-Punkte';
       document.getElementById('profileTiers').innerHTML=infos.map(({mode,info})=>{
         const display=info.effectiveTier;
