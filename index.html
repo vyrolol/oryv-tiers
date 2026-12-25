@@ -104,23 +104,22 @@
       }).join('');
     }
     const hoverTip=document.createElement('div');
-    hoverTip.style.cssText='position:fixed;display:none;z-index:99999;pointer-events:none;padding:6px 10px;border:1px solid #a855f7;border-radius:7px;background:#171124;color:#f7f1ff;font:800 12px Inter,system-ui,sans-serif;box-shadow:0 6px 24px #0009;white-space:pre-line;text-align:center;line-height:1.5';
+    hoverTip.style.cssText='position:fixed;left:50%;bottom:24px;z-index:99999;pointer-events:none;padding:8px 14px;border:1px solid #a855f7;border-radius:8px;background:#171124;color:#f7f1ff;font:800 12px Inter,system-ui,sans-serif;box-shadow:0 6px 24px #0009;white-space:pre-line;text-align:center;line-height:1.5;opacity:0;transform:translate(-50%,12px);transition:opacity .18s ease,transform .18s ease';
     document.body.appendChild(hoverTip);
     const ranking=document.getElementById('ranking');
     ranking.addEventListener('pointerover',event=>{
       const tier=event.target.closest('.tier');
       if(!tier)return;
       hoverTip.textContent=tier.dataset.tooltip||tier.textContent.trim();
-      hoverTip.style.display='block';
-    });
-    ranking.addEventListener('pointermove',event=>{
-      if(hoverTip.style.display==='none')return;
-      const x=Math.min(event.clientX+12,window.innerWidth-hoverTip.offsetWidth-8);
-      const y=Math.max(8,event.clientY-hoverTip.offsetHeight-12);
-      hoverTip.style.left=x+'px';
-      hoverTip.style.top=y+'px';
+      hoverTip.style.opacity='1';
+      hoverTip.style.transform='translate(-50%,0)';
     });
     ranking.addEventListener('pointerout',event=>{
+      if(event.target.closest('.tier')&&!event.relatedTarget?.closest('.tier')){
+        hoverTip.style.opacity='0';
+        hoverTip.style.transform='translate(-50%,12px)';
+      }
+    });    ranking.addEventListener('pointerout',event=>{
       if(event.target.closest('.tier')&&!event.relatedTarget?.closest('.tier'))hoverTip.style.display='none';
     });
         fetch('./data/players.json').then(r=>{if(!r.ok)throw new Error('Daten nicht gefunden');return r.json();}).then(data=>render(Array.isArray(data)?data:[])).catch(()=>{document.getElementById('count').textContent='Rangliste konnte nicht geladen werden';document.getElementById('ranking').innerHTML='<tr><td colspan="13" class="empty">Die Rangliste ist gerade nicht verfügbar.</td></tr>';});
