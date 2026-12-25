@@ -119,8 +119,6 @@
         hoverTip.style.opacity='0';
         hoverTip.style.transform='translate(-50%,12px)';
       }
-    });    ranking.addEventListener('pointerout',event=>{
-      if(event.target.closest('.tier')&&!event.relatedTarget?.closest('.tier'))hoverTip.style.display='none';
     });
         fetch('./data/players.json').then(r=>{if(!r.ok)throw new Error('Daten nicht gefunden');return r.json();}).then(data=>render(Array.isArray(data)?data:[])).catch(()=>{document.getElementById('count').textContent='Rangliste konnte nicht geladen werden';document.getElementById('ranking').innerHTML='<tr><td colspan="13" class="empty">Die Rangliste ist gerade nicht verfügbar.</td></tr>';});
   </script>
