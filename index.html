@@ -127,15 +127,15 @@
     <div class="topline"></div>
     <nav class="mode-nav" id="modeNav" aria-label="Tierlist auswählen">
       <button class="mode-btn active" type="button" data-mode="overall">Overall</button>
-      <button class="mode-btn" type="button" data-mode="crystal">Crystal</button>
-      <button class="mode-btn" type="button" data-mode="sword">Sword</button>
-      <button class="mode-btn" type="button" data-mode="bow"><img class="mode-icon" src="https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/bow.png" alt="">Bow</button>
-      <button class="mode-btn" type="button" data-mode="axe">Axe</button>
-      <button class="mode-btn" type="button" data-mode="pot">Pot</button>
-      <button class="mode-btn" type="button" data-mode="uhc">UHC</button>
-      <button class="mode-btn" type="button" data-mode="mace">Mace</button>
-      <button class="mode-btn" type="button" data-mode="smp">SMP</button>
-      <button class="mode-btn" type="button" data-mode="nethpot">NethPot</button>
+      <button class="mode-btn" type="button" data-mode="crystal"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/end_crystal.png" alt="" loading="lazy">Crystal</button>
+      <button class="mode-btn" type="button" data-mode="sword"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/diamond.png" alt="" loading="lazy">Sword</button>
+      <button class="mode-btn" type="button" data-mode="bow"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/string.png" alt="" loading="lazy">Bow</button>
+      <button class="mode-btn" type="button" data-mode="axe"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/iron_ingot.png" alt="" loading="lazy">Axe</button>
+      <button class="mode-btn" type="button" data-mode="pot"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/splash_potion.png" alt="" loading="lazy">Pot</button>
+      <button class="mode-btn" type="button" data-mode="uhc"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/golden_apple.png" alt="" loading="lazy">UHC</button>
+      <button class="mode-btn" type="button" data-mode="mace"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/wind_charge.png" alt="" loading="lazy">Mace</button>
+      <button class="mode-btn" type="button" data-mode="smp"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/oak_sapling.png" alt="" loading="lazy">SMP</button>
+      <button class="mode-btn" type="button" data-mode="nethpot"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/netherite_ingot.png" alt="" loading="lazy">NethPot</button>
     </nav>
     <section class="toolbar">
       <div class="view-title" id="viewTitle">Overall Tierlist</div>
@@ -164,6 +164,9 @@
   <script>
     const modes = ['crystal','sword','bow','axe','pot','uhc','mace','smp','nethpot'];
     const modeNames = {overall:'Overall',crystal:'Crystal',sword:'Sword',bow:'Bow',axe:'Axe',pot:'Pot',uhc:'UHC',mace:'Mace',smp:'SMP',nethpot:'NethPot'};
+    const modeIconFiles = {crystal:'end_crystal.png',sword:'diamond.png',bow:'string.png',axe:'iron_ingot.png',pot:'splash_potion.png',uhc:'golden_apple.png',mace:'wind_charge.png',smp:'oak_sapling.png',nethpot:'netherite_ingot.png'};
+    function modeIcon(mode){const file=modeIconFiles[mode];return file?'<img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/'+file+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'';}
+    function modeHeading(mode){return '<span class="mode-heading">'+modeIcon(mode)+escapeHtml(modeNames[mode]||mode)+'</span>';}
     const tierPoints = {'LT5':1,'HT5':2,'LT4':3,'HT4':4,'LT3':6,'HT3':10,'LT2':20,'HT2':30,'LT1':45,'HT1':60,'Unranked':0};
     let allPlayers = [];
     let activeMode = 'overall';
@@ -221,8 +224,8 @@
         rows.sort((a,b)=>b.points-a.points||String(a.name||'').localeCompare(String(b.name||''),'de'));
         let overallRank=0,lastOverallPoints=null;
         rows.forEach(p=>{if(lastOverallPoints===null||p.points!==lastOverallPoints)overallRank++;p.rank=overallRank;lastOverallPoints=p.points;});
-        document.getElementById('viewTitle').textContent='Overall Tierlist';
-        document.getElementById('tableHead').innerHTML='<tr><th>Platz</th><th>Spieler</th><th>Crystal</th><th>Sword</th><th><span class="mode-heading"><img class="mode-icon" src="https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/bow.png" alt="">Bow</span></th><th>Axe</th><th>Pot</th><th>UHC</th><th>Mace</th><th>SMP</th><th>NethPot</th><th>Punkte</th><th>Overall Title</th></tr>';
+        document.getElementById('viewTitle').innerHTML='Overall Tierlist';
+        document.getElementById('tableHead').innerHTML='<tr><th>Platz</th><th>Spieler</th>'+modes.map(mode=>'<th>'+modeHeading(mode)+'</th>').join('')+'<th>Punkte</th><th>Overall Title</th></tr>';
         document.querySelector('table').style.minWidth='1180px';
         document.getElementById('count').textContent=rows.length+' Spieler · Gesamtpunkte';
         document.getElementById('ranking').innerHTML=rows.length?rows.map((p,i)=>{
@@ -235,7 +238,7 @@
         rows.sort((a,b)=>tierPoints[b.tierInfo[modes.indexOf(activeMode)].effectiveTier]-tierPoints[a.tierInfo[modes.indexOf(activeMode)].effectiveTier]||String(a.name||'').localeCompare(String(b.name||''),'de'));
         let modeRank=0,lastModeScore=null;
         rows.forEach(p=>{const score=tierPoints[p.tierInfo[modes.indexOf(activeMode)].effectiveTier];if(lastModeScore===null||score!==lastModeScore)modeRank++;p.rank=modeRank;lastModeScore=score;});
-        document.getElementById('viewTitle').textContent=modeNames[activeMode]+' Tierlist';
+        document.getElementById('viewTitle').innerHTML=modeHeading(activeMode)+' Tierlist';
         document.getElementById('tableHead').innerHTML='<tr><th>Platz</th><th>Spieler</th><th>'+modeNames[activeMode]+' Tier</th><th>Punkte</th></tr>';
         document.querySelector('table').style.minWidth='620px';
         document.getElementById('count').textContent=rows.length+' Spieler · '+modeNames[activeMode]+'-Punkte';
@@ -322,7 +325,7 @@
         const label=info.status==='peak'?'Peak '+hoverTier:info.status==='retired'?'Retired '+info.tier:hoverTier;
         const tip=label+'\n'+tierPoints[hoverTier]+' Punkte';
         const shown=display==='Unranked'?'  ':display;
-        return '<div class="profile-tier"><div class="profile-tier-name">'+(mode==='bow'?'<span class="mode-heading"><img class="mode-icon" src="https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/bow.png" alt="">Bow</span>':modeNames[mode])+'</div><span class="tier tier-'+display+'" data-tooltip="'+escapeHtml(tip)+'">'+shown+'</span><div class="profile-tier-points">'+tierPoints[info.effectiveTier]+' Punkte</div></div>';
+        return '<div class="profile-tier"><div class="profile-tier-name">'+modeHeading(mode)+'</div><span class="tier tier-'+display+'" data-tooltip="'+escapeHtml(tip)+'">'+shown+'</span><div class="profile-tier-points">'+tierPoints[info.effectiveTier]+' Punkte</div></div>';
       }).join('');
       profileOverlay.classList.add('open');
       document.body.style.overflow='hidden';
