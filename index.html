@@ -55,20 +55,20 @@
     <div class="topline"></div>
     <section class="toolbar">
       <div class="count" id="count">Lade Rangliste …</div>
-      <div class="count">8 Spielmodi · Punkte werden automatisch berechnet</div>
+      <div class="count">9 Spielmodi · Punkte werden automatisch berechnet</div>
     </section>
     <div class="tablebox">
       <table>
         <thead><tr>
-          <th>Platz</th><th>Spieler</th><th>Crystal</th><th>Sword</th><th>Axe</th><th>Pot</th><th>UHC</th><th>Mace</th><th>SMP</th><th>NethPot</th><th>Punkte</th><th>Overall Title</th>
+          <th>Platz</th><th>Spieler</th><th>Crystal</th><th>Sword</th><th>Bow</th><th>Axe</th><th>Pot</th><th>UHC</th><th>Mace</th><th>SMP</th><th>NethPot</th><th>Punkte</th><th>Overall Title</th>
         </tr></thead>
-        <tbody id="ranking"><tr><td colspan="12" class="empty">Rangliste wird geladen …</td></tr></tbody>
+        <tbody id="ranking"><tr><td colspan="13" class="empty">Rangliste wird geladen …</td></tr></tbody>
       </table>
     </div>
     <div class="footer"><span>ORYVCPVP · Custom Tierlist</span><a href="./admin/">Admin-Bereich ↗</a></div>
   </main>
   <script>
-    const modes = ['crystal','sword','axe','pot','uhc','mace','smp','nethpot'];
+    const modes = ['crystal','sword','bow','axe','pot','uhc','mace','smp','nethpot'];
     const tierPoints = {'LT5':1,'HT5':2,'LT4':3,'HT4':4,'LT3':6,'HT3':10,'LT2':20,'HT2':30,'LT1':45,'HT1':60,'Unranked':0};
     function getTitle(points){
       if(points>=400)return 'Combat Grandmaster';
