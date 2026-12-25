@@ -219,7 +219,7 @@
       });
       if(activeMode==='overall'){
         rows.sort((a,b)=>b.points-a.points||String(a.name||'').localeCompare(String(b.name||''),'de'));
-        rows.forEach((p,i)=>{p.rank=i>0&&p.points===rows[i-1].points?rows[i-1].rank:i+1;});
+        rows.forEach((p,i)=>{p.rank=i===0?1:p.points===rows[i-1].points?rows[i-1].rank:rows[i-1].rank+1;});
         document.getElementById('viewTitle').textContent='Overall Tierlist';
         document.getElementById('tableHead').innerHTML='<tr><th>Platz</th><th>Spieler</th><th>Crystal</th><th>Sword</th><th>Bow</th><th>Axe</th><th>Pot</th><th>UHC</th><th>Mace</th><th>SMP</th><th>NethPot</th><th>Punkte</th><th>Overall Title</th></tr>';
         document.querySelector('table').style.minWidth='1180px';
@@ -232,7 +232,7 @@
         }).join(''):'<tr><td colspan="13" class="empty">Keine Spieler gefunden.</td></tr>';
       }else{
         rows.sort((a,b)=>tierPoints[b.tierInfo[modes.indexOf(activeMode)].effectiveTier]-tierPoints[a.tierInfo[modes.indexOf(activeMode)].effectiveTier]||String(a.name||'').localeCompare(String(b.name||''),'de'));
-        rows.forEach((p,i)=>{const score=tierPoints[p.tierInfo[modes.indexOf(activeMode)].effectiveTier];const previous=i>0?tierPoints[rows[i-1].tierInfo[modes.indexOf(activeMode)].effectiveTier]:null;p.rank=i>0&&score===previous?rows[i-1].rank:i+1;});
+        rows.forEach((p,i)=>{const score=tierPoints[p.tierInfo[modes.indexOf(activeMode)].effectiveTier];const previous=i>0?tierPoints[rows[i-1].tierInfo[modes.indexOf(activeMode)].effectiveTier]:null;p.rank=i===0?1:score===previous?rows[i-1].rank:rows[i-1].rank+1;});
         document.getElementById('viewTitle').textContent=modeNames[activeMode]+' Tierlist';
         document.getElementById('tableHead').innerHTML='<tr><th>Platz</th><th>Spieler</th><th>'+modeNames[activeMode]+' Tier</th><th>Punkte</th></tr>';
         document.querySelector('table').style.minWidth='620px';
@@ -307,7 +307,7 @@
       titleElement.dataset.tooltip=titleTooltip(playerTitle);
       const overallScores=allPlayers.map(p=>({name:p.name,points:modes.reduce((sum,mode)=>sum+tierPoints[getTierInfo(p,mode).tier],0)})).sort((a,b)=>b.points-a.points||String(a.name||'').localeCompare(String(b.name||''),'de'));
       const playerIndex=overallScores.findIndex(p=>p.name===player.name);
-      const profileRank=playerIndex<0?'-':(playerIndex>0&&overallScores[playerIndex].points===overallScores[playerIndex-1].points?overallScores.findIndex(p=>p.points===overallScores[playerIndex].points)+1:playerIndex+1);
+      const profileRank=playerIndex<0?'-':new Set(overallScores.filter(p=>p.points>overallScores[playerIndex].points).map(p=>p.points)).size+1;
       const placementElement=document.getElementById('profilePlacement');
       placementElement.textContent='Platzierung: #'+profileRank;
       const podiumClass=profileRank===1?'rank-gold':profileRank===2?'rank-silver':profileRank===3?'rank-bronze':'';
