@@ -163,3 +163,21 @@ collections:
         widget: select
         options: [HT1, LT1, HT2, LT2, HT3, LT3, HT4, LT4, HT5, LT5, Unranked]
         default: Unranked
+      - name: bow
+        label: Bow – aktuelles Tier
+        widget: select
+        options: [HT1, LT1, HT2, LT2, HT3, LT3, HT4, LT4, HT5, LT5, Unranked]
+        default: Unranked
+      - name: bow_status
+        label: Bow – Status
+        widget: select
+        options:
+          - { label: Standard, value: standard }
+          - { label: Retired, value: retired }
+          - { label: Peak, value: peak }
+        default: standard
+      - name: bow_peak
+        label: Bow – Peak-Tier (nur bei Status Peak)
+        widget: select
+        options: [HT1, LT1, HT2, LT2, HT3, LT3, HT4, LT4, HT5, LT5, Unranked]
+        default: Unranked
