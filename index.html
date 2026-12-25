@@ -79,13 +79,16 @@
     .profile-close{position:absolute;right:18px;top:16px;width:38px;height:38px;border:1px solid #ffffff25;border-radius:10px;background:#ffffff0c;color:#fff;font-size:22px;cursor:pointer;z-index:2}
     .profile-close:hover{background:#a855f733;border-color:#c084fc}
     .profile-kicker{font-size:10px;letter-spacing:4px;color:#c4a4df;font-weight:900;z-index:1}
-    .profile-head{width:clamp(74px,10vw,112px);height:clamp(74px,10vw,112px);image-rendering:pixelated;border-radius:15px;border:2px solid #c084fc;box-shadow:0 0 35px #a855f766;margin-top:12px;background:#ffffff10;z-index:1}
+    .profile-head{width:clamp(74px,10vw,112px);height:clamp(74px,10vw,112px);image-rendering:pixelated;border-radius:15px;border:2px solid #66636f;box-shadow:0 0 22px #66636f55;margin-top:12px;background:#ffffff10;z-index:1;transition:border-color .18s,box-shadow .18s}
+    .profile-head.rank-gold{border-color:#ffe08a;box-shadow:0 0 30px #ffe08a88}
+    .profile-head.rank-silver{border-color:#cbd5e1;box-shadow:0 0 30px #cbd5e188}
+    .profile-head.rank-bronze{border-color:#cd9a6a;box-shadow:0 0 30px #cd9a6a88}
     .profile-name{font-size:clamp(23px,3vw,38px);font-weight:1000;letter-spacing:.5px;margin:9px 0 0;z-index:1}
     .profile-title{margin-top:12px;padding:8px 18px;border:1px solid #c084fc88;border-radius:999px;background:linear-gradient(100deg,#7e22ce55,#ec489944);color:#f0d7ff;font-size:clamp(12px,1.5vw,16px);font-weight:950;box-shadow:0 0 24px #a855f722;z-index:1}
-    .profile-placement{margin-top:12px;color:#e9d5ff;font-size:clamp(23px,3vw,34px);line-height:1.15;font-weight:1000;letter-spacing:.3px;text-shadow:0 0 22px #a855f755;z-index:1}
-    .profile-placement.rank-gold{color:#facc15;text-shadow:0 0 24px #facc1566}
+    .profile-placement{margin-top:12px;color:#66636f;font-size:clamp(23px,3vw,34px);line-height:1.15;font-weight:1000;letter-spacing:.3px;text-shadow:0 0 18px #66636f55;z-index:1}
+    .profile-placement.rank-gold{color:#ffe08a;text-shadow:0 0 24px #ffe08a66}
     .profile-placement.rank-silver{color:#cbd5e1;text-shadow:0 0 24px #cbd5e166}
-    .profile-placement.rank-bronze{color:#cd7f32;text-shadow:0 0 24px #cd7f3266}
+    .profile-placement.rank-bronze{color:#cd9a6a;text-shadow:0 0 24px #cd9a6a66}
     .profile-points{margin-top:9px;color:#f0abfc;font-size:clamp(19px,2.4vw,27px);font-weight:950;letter-spacing:.2px;text-shadow:0 0 20px #a855f744;z-index:1}
     .profile-tiers{width:100%;margin-top:auto;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;z-index:1}
     .profile-tier{min-width:0;text-align:center;padding:10px 4px 9px;border:1px solid #ffffff18;background:#ffffff08;border-radius:11px}
@@ -286,7 +289,9 @@
     function openPlayerProfile(player){
       const infos=modes.map(mode=>({mode,info:getTierInfo(player,mode)}));
       const total=infos.reduce((sum,item)=>sum+tierPoints[item.info.tier],0);
-      setPlayerHead(document.getElementById('profileHead'),player.name);
+      const profileHead=document.getElementById('profileHead');
+      setPlayerHead(profileHead,player.name);
+      profileHead.className='profile-head';
       document.getElementById('profileName').textContent=player.name||'Unbekannt';
       const playerTitle=getTitle(total);
       const titleElement=document.getElementById('profileTitle');
@@ -298,7 +303,9 @@
       const profileRank=playerIndex<0?'-':(playerIndex>0&&overallScores[playerIndex].points===overallScores[playerIndex-1].points?overallScores.findIndex(p=>p.points===overallScores[playerIndex].points)+1:playerIndex+1);
       const placementElement=document.getElementById('profilePlacement');
       placementElement.textContent='Platzierung: #'+profileRank;
-      placementElement.className='profile-placement '+(profileRank===1?'rank-gold':profileRank===2?'rank-silver':profileRank===3?'rank-bronze':'');
+      const podiumClass=profileRank===1?'rank-gold':profileRank===2?'rank-silver':profileRank===3?'rank-bronze':'';
+      placementElement.className='profile-placement '+podiumClass;
+      profileHead.classList.add(...(podiumClass?[podiumClass]:[]));
       document.getElementById('profilePoints').textContent=total+' Overall-Punkte';
       document.getElementById('profileTiers').innerHTML=infos.map(({mode,info})=>{
         const display=info.effectiveTier;
