@@ -54,7 +54,15 @@
     .tier-HT4,.tier-LT4,.tier-HT5,.tier-LT5{color:#555B66;background:#555B661a;border-color:#555B6688}
     .tier-Unranked{color:#3f3f46;background:#3f3f461a;border-color:#3f3f4688}
     .points{font-weight:950;color:#f0abfc;font-variant-numeric:tabular-nums}
-    .title{display:inline-block;padding:6px 9px;border-radius:8px;background:linear-gradient(100deg,#7e22ce33,#ec489933);border:1px solid #c084fc55;color:#f0d7ff;font-size:11px;font-weight:900}
+    .title{display:inline-block;padding:6px 9px;border-radius:8px;font-size:11px;font-weight:900;cursor:help;position:relative}
+    .title-rookie{color:#b8b8c2;background:#92929b22;border:1px solid #92929b88}
+    .title-novice{color:#d8b4fe;background:#c084fc22;border:1px solid #c084fc88}
+    .title-cadet{color:#a855f7;background:#7e22ce33;border:1px solid #9333ea99}
+    .title-specialist{color:#9333ea;background:#581c873d;border:1px solid #7e22ce}
+    .title-ace{color:#f87171;background:#991b1b33;border:1px solid #dc262688}
+    .title-master{color:#d4a017;background:#a162072e;border:1px solid #ca8a0488}
+    .title-grandmaster{color:#ffe08a;background:#eab30825;border:1px solid #facc1588}
+    .profile-title{cursor:help}
     .empty{text-align:center;color:var(--muted);padding:48px 20px}
     .footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#82748f;font-size:12px;margin-top:18px}
     .footer a{color:#c084fc;text-decoration:none}.footer a:hover{color:#f0abfc}
@@ -159,6 +167,27 @@
       if(points>=10)return 'Combat Novice';
       return 'Rookie';
     }
+    function titleClass(title){return 'title-'+({'Rookie':'rookie','Combat Novice':'novice','Combat Cadet':'cadet','Combat Specialist':'specialist','Combat Ace':'ace','Combat Master':'master','Combat Grandmaster':'grandmaster'}[title]||'rookie');}
+    function titleTooltip(title){
+      return ({
+        'Rookie':'Starter Rank für Spieler die weniger als 10 Punkte haben',
+        'Combat Novice':'Mehr als 10+ Punkte erhalten',
+        'Combat Cadet':'Mehr als 20+ Punkte erhalten',
+        'Combat Specialist':'Mehr als 50+ Punkte erhalten',
+        'Combat Ace':'Mehr als 100 Punkte erhalten',
+        'Combat Master':'Mehr als 250+ Punkte erhalten',
+        'Combat Grandmaster':'Mehr als 400+ Punkte erhalten'
+      })[title]||'';
+    }
+    function playerHeadUrl(name){return 'https://minotar.net/helm/'+encodeURIComponent(String(name||''))+'/128.png';}
+    function setPlayerHead(img,name){
+      img.dataset.fallback='';
+      img.onerror=()=>{
+        if(!img.dataset.fallback){img.dataset.fallback='1';img.src='https://mc-heads.net/avatar/'+encodeURIComponent(String(name||''))+'/128';}
+        else{img.style.visibility='hidden';}
+      };
+      img.src=playerHeadUrl(name);
+    }
     function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
     function safeTier(value){return tierPoints[value]===undefined?'Unranked':value;}
     function getTierInfo(player,mode){
@@ -185,8 +214,8 @@
         document.getElementById('ranking').innerHTML=rows.length?rows.map((p,i)=>{
           const placeClass=i===0?'gold':i===1?'silver':i===2?'bronze':'';
           const cells=p.tierInfo.map(item=>tierCell(item,false)).join('');
-          const head='https://mc-heads.net/avatar/'+encodeURIComponent(String(p.name||''))+'/64';
-          return '<tr><td class="place '+placeClass+'">#'+(i+1)+'</td><td class="player-cell">'+playerCell(p,head)+'</td>'+cells+'<td class="points">'+p.points+'</td><td><span class="title">'+p.title+'</span></td></tr>';
+          const head=playerHeadUrl(p.name);
+          return '<tr><td class="place '+placeClass+'">#'+(i+1)+'</td><td class="player-cell">'+playerCell(p,head)+'</td>'+cells+'<td class="points">'+p.points+'</td><td><span class="title '+titleClass(p.title)+'" data-tooltip="'+escapeHtml(titleTooltip(p.title))+'">'+p.title+'</span></td></tr>';
         }).join(''):'<tr><td colspan="13" class="empty">Keine Spieler gefunden.</td></tr>';
       }else{
         rows.sort((a,b)=>tierPoints[b.tierInfo[modes.indexOf(activeMode)].effectiveTier]-tierPoints[a.tierInfo[modes.indexOf(activeMode)].effectiveTier]||String(a.name||'').localeCompare(String(b.name||''),'de'));
@@ -198,14 +227,14 @@
           const info=getTierInfo(p,activeMode);
           const score=tierPoints[info.effectiveTier];
           const placeClass=i===0?'gold':i===1?'silver':i===2?'bronze':'';
-          const head='https://mc-heads.net/avatar/'+encodeURIComponent(String(p.name||''))+'/64';
+          const head=playerHeadUrl(p.name);
           return '<tr><td class="place '+placeClass+'">#'+(i+1)+'</td><td class="player-cell">'+playerCell(p,head)+'</td>'+tierCell(info,true)+'<td class="points">'+score+'</td></tr>';
         }).join(''):'<tr><td colspan="4" class="empty">Keine Spieler gefunden.</td></tr>';
       }
       document.querySelectorAll('.mode-btn').forEach(button=>button.classList.toggle('active',button.dataset.mode===activeMode));
     }
     function playerCell(player,head){
-      return '<div class="player"><img class="head" src="'+head+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span>'+escapeHtml(player.name)+'</span></div>';
+      return '<div class="player"><img class="head" src="'+head+'" alt="Spielerkopf" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback=\'1\';this.src=\'https://mc-heads.net/avatar/'+encodeURIComponent(String(player.name||''))+'/64\';}else{this.style.visibility=\'hidden\';}"><span>'+escapeHtml(player.name)+'</span></div>';
     }
     function tierCell(item,showEffective){
       const displayTier=showEffective?item.effectiveTier:item.tier;
@@ -247,15 +276,19 @@
     function openPlayerProfile(player){
       const infos=modes.map(mode=>({mode,info:getTierInfo(player,mode)}));
       const total=infos.reduce((sum,item)=>sum+tierPoints[item.info.tier],0);
-      document.getElementById('profileHead').src='https://mc-heads.net/avatar/'+encodeURIComponent(String(player.name||''))+'/128';
+      setPlayerHead(document.getElementById('profileHead'),player.name);
       document.getElementById('profileName').textContent=player.name||'Unbekannt';
-      document.getElementById('profileTitle').textContent=getTitle(total);
+      const playerTitle=getTitle(total);
+      const titleElement=document.getElementById('profileTitle');
+      titleElement.textContent=playerTitle;
+      titleElement.className='profile-title '+titleClass(playerTitle);
+      titleElement.dataset.tooltip=titleTooltip(playerTitle);
       document.getElementById('profilePoints').textContent=total+' Overall-Punkte';
       document.getElementById('profileTiers').innerHTML=infos.map(({mode,info})=>{
         const display=info.effectiveTier;
         const hoverTier=info.status==='peak'?info.peak:info.tier;
         const label=info.status==='peak'?'Peak '+hoverTier:info.status==='retired'?'Retired '+info.tier:hoverTier;
-        const tip=label+'\\n'+tierPoints[hoverTier]+' Punkte';
+        const tip=label+'\n'+tierPoints[hoverTier]+' Punkte';
         const shown=display==='Unranked'?'  ':display;
         return '<div class="profile-tier"><div class="profile-tier-name">'+modeNames[mode]+'</div><span class="tier tier-'+display+'" data-tooltip="'+escapeHtml(tip)+'">'+shown+'</span><div class="profile-tier-points">'+tierPoints[info.effectiveTier]+' Punkte</div></div>';
       }).join('');
@@ -292,6 +325,22 @@
     });
     document.getElementById('profileTiers').addEventListener('pointerout',event=>{
       if(event.target.closest('.tier')&&!event.relatedTarget?.closest('.tier')){
+        hoverTip.style.opacity='0';
+        hoverTip.style.transform='translate(-50%,12px)';
+      }
+    });
+    document.addEventListener('pointerover',event=>{
+      const title=event.target.closest('.title[data-tooltip],.profile-title[data-tooltip]');
+      if(!title)return;
+      hoverTip.textContent=title.dataset.tooltip;
+      const rect=title.getBoundingClientRect();
+      hoverTip.style.left=(rect.left+rect.width/2)+'px';
+      hoverTip.style.top=(rect.top-hoverTip.offsetHeight-9)+'px';
+      hoverTip.style.opacity='1';
+      hoverTip.style.transform='translate(-50%,0)';
+    });
+    document.addEventListener('pointerout',event=>{
+      if(event.target.closest('.title[data-tooltip],.profile-title[data-tooltip]')&&!event.relatedTarget?.closest('.title[data-tooltip],.profile-title[data-tooltip]')){
         hoverTip.style.opacity='0';
         hoverTip.style.transform='translate(-50%,12px)';
       }
