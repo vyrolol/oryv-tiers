@@ -55,6 +55,7 @@
     .tier-Unranked{color:#3f3f46;background:#3f3f461a;border-color:#3f3f4688}
     .points{font-weight:950;color:#f0abfc;font-variant-numeric:tabular-nums}
     .title{display:inline-block;padding:6px 9px;border-radius:8px;font-size:11px;font-weight:900;cursor:help;position:relative}
+    .title-unranked{color:#77717f;background:#55515c22;border:1px solid #77717f88}
     .title-rookie{color:#b8b8c2;background:#92929b22;border:1px solid #92929b88}
     .title-novice{color:#d8b4fe;background:#c084fc22;border:1px solid #c084fc88}
     .title-cadet{color:#a855f7;background:#7e22ce33;border:1px solid #9333ea99}
@@ -164,13 +165,15 @@
       if(points>=100)return 'Combat Ace';
       if(points>=50)return 'Combat Specialist';
       if(points>=20)return 'Combat Cadet';
-      if(points>=10)return 'Combat Novice';
-      return 'Rookie';
+      if(points>=11)return 'Combat Novice';
+      if(points>=1)return 'Rookie';
+      return 'Unranked';
     }
-    function titleClass(title){return 'title-'+({'Rookie':'rookie','Combat Novice':'novice','Combat Cadet':'cadet','Combat Specialist':'specialist','Combat Ace':'ace','Combat Master':'master','Combat Grandmaster':'grandmaster'}[title]||'rookie');}
+    function titleClass(title){return 'title-'+({'Unranked':'unranked','Rookie':'rookie','Combat Novice':'novice','Combat Cadet':'cadet','Combat Specialist':'specialist','Combat Ace':'ace','Combat Master':'master','Combat Grandmaster':'grandmaster'}[title]||'unranked');}
     function titleTooltip(title){
       return ({
-        'Rookie':'Starter Rank für Spieler die weniger als 10 Punkte haben',
+        'Unranked':'Noch keine Overall-Punkte erhalten',
+        'Rookie':'Starter Rank für Spieler mit 1 bis 10 Punkten',
         'Combat Novice':'Mehr als 10+ Punkte erhalten',
         'Combat Cadet':'Mehr als 20+ Punkte erhalten',
         'Combat Specialist':'Mehr als 50+ Punkte erhalten',
