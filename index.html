@@ -9,16 +9,32 @@
     :root{color-scheme:dark;--bg:#090711;--panel:#13101f;--line:#302344;--purple:#a855f7;--pink:#ec4899;--muted:#a79ab8;--text:#f7f1ff}
     *{box-sizing:border-box}
     body{margin:0;background:radial-gradient(ellipse at 50% -20%,#3b1760 0,transparent 48%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif;min-height:100vh}
-    .wrap{width:min(1500px,calc(100% - 32px));margin:auto;padding:34px 0 60px}
-    header{text-align:center;padding:35px 0 28px}
-    .eyebrow{color:#d8b4fe;font-size:12px;letter-spacing:4px;font-weight:800}
-    h1{font-size:clamp(42px,8vw,76px);line-height:1;margin:13px 0;background:linear-gradient(100deg,#c084fc,#f0abfc,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:950;letter-spacing:-3px}
+    .sitebar{width:min(1500px,calc(100% - 32px));margin:auto;min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #ffffff12}
+    .brand{display:flex;align-items:center;gap:11px;color:var(--text);text-decoration:none;min-width:0}
+    .brand-mark{width:45px;height:45px;flex:none;filter:drop-shadow(0 0 12px #a855f766)}
+    .brand-copy{display:flex;flex-direction:column;line-height:1.05}
+    .brand-name{font-weight:1000;font-size:20px;letter-spacing:1.5px;background:linear-gradient(100deg,#c084fc,#f0abfc,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .brand-sub{font-size:9px;letter-spacing:2.5px;color:#bba8cf;font-weight:900;margin-top:5px}
+    .search-wrap{position:relative;width:min(320px,48vw)}
+    .search-wrap svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#a78bbd;pointer-events:none}
+    .search{width:100%;border:1px solid #49335f;background:#171124;color:var(--text);border-radius:11px;padding:11px 14px 11px 40px;outline:none;font:inherit;transition:border-color .18s,box-shadow .18s}
+    .search:focus{border-color:#a855f7;box-shadow:0 0 0 3px #a855f722}
+    .search::placeholder{color:#82748f}
+    .wrap{width:min(1500px,calc(100% - 32px));margin:auto;padding:28px 0 60px}
+    header{text-align:center;padding:24px 0 22px}
+    .eyebrow{color:#d8b4fe;font-size:11px;letter-spacing:4px;font-weight:800}
+    h1{font-size:clamp(38px,7vw,68px);line-height:1;margin:11px 0;background:linear-gradient(100deg,#c084fc,#f0abfc,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:950;letter-spacing:-3px}
     .sub{color:var(--muted);margin:0}
-    .topline{height:1px;background:linear-gradient(90deg,transparent,var(--purple),var(--pink),transparent);margin:24px 0 30px}
-    .toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+    .topline{height:1px;background:linear-gradient(90deg,transparent,var(--purple),var(--pink),transparent);margin:20px 0 24px}
+    .mode-nav{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:2px 2px 12px;margin-bottom:12px;scrollbar-width:thin;scrollbar-color:#654080 transparent}
+    .mode-btn{flex:none;border:1px solid #3a2a4d;background:#171124;color:#cbbbd9;border-radius:9px;padding:9px 14px;font:800 12px Inter,system-ui,sans-serif;cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .18s}
+    .mode-btn:hover{border-color:#a855f7;color:#fff;transform:translateY(-1px)}
+    .mode-btn.active{background:linear-gradient(110deg,#7e22ce55,#ec489933);border-color:#b56bea;color:#fff;box-shadow:0 0 18px #a855f722}
+    .toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:4px 0 14px}
+    .view-title{font-size:16px;font-weight:900;color:#f0d7ff}
     .count{color:var(--muted);font-size:13px}
     .tablebox{background:linear-gradient(145deg,#171124,#100d19);border:1px solid var(--line);border-radius:18px;overflow:auto;box-shadow:0 20px 70px #0006}
-    table{width:100%;min-width:1180px;border-collapse:collapse}
+    table{width:100%;min-width:760px;border-collapse:collapse}
     th{text-align:center;color:#bba8cf;font-size:10px;letter-spacing:1px;text-transform:uppercase;padding:15px 9px;background:#ffffff06;white-space:nowrap}
     th:nth-child(2){text-align:left}
     td{padding:13px 9px;border-top:1px solid #ffffff0d;text-align:center;white-space:nowrap}
@@ -42,34 +58,65 @@
     .empty{text-align:center;color:var(--muted);padding:48px 20px}
     .footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#82748f;font-size:12px;margin-top:18px}
     .footer a{color:#c084fc;text-decoration:none}.footer a:hover{color:#f0abfc}
-    @media(max-width:600px){.wrap{width:calc(100% - 20px);padding-top:16px}header{padding-top:25px}.tablebox{border-radius:12px}}
+    @media(max-width:650px){.sitebar{width:calc(100% - 20px);min-height:70px}.brand-mark{width:38px;height:38px}.brand-name{font-size:17px}.brand-sub{font-size:8px}.search-wrap{width:min(220px,52vw)}.search{padding:9px 10px 9px 35px;font-size:13px}.wrap{width:calc(100% - 20px);padding-top:16px}header{padding-top:20px}.tablebox{border-radius:12px}.mode-btn{padding:8px 11px}}
+    @media(max-width:390px){.brand-sub{letter-spacing:1.5px}.brand{gap:7px}.brand-mark{width:33px;height:33px}.brand-name{font-size:15px}.search-wrap{width:46vw}}
   </style>
 </head>
 <body>
+  <nav class="sitebar" aria-label="Hauptnavigation">
+    <a class="brand" href="./" aria-label="ORYV CPVP Startseite">
+      <svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="ORYV CPVP Logo">
+        <defs><linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+        <path d="M32 3 57 17v30L32 61 7 47V17Z" fill="#171124" stroke="url(#logoGrad)" stroke-width="3"/>
+        <path d="M32 11 50 21v22L32 53 14 43V21Z" fill="#a855f7" opacity=".13"/>
+        <path d="M32 17c-8 0-14 6-14 15s6 15 14 15 14-6 14-15-6-15-14-15Zm0 7c4 0 7 3 7 8s-3 8-7 8-7-3-7-8 3-8 7-8Z" fill="url(#logoGrad)" fill-rule="evenodd"/>
+        <path d="m43 18 5-5" stroke="#f0abfc" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-copy"><span class="brand-name">ORYV</span><span class="brand-sub">CPVP NETWORK</span></span>
+    </a>
+    <label class="search-wrap">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input class="search" id="playerSearch" type="search" placeholder="Spieler suchen..." autocomplete="off" aria-label="Spieler suchen">
+    </label>
+  </nav>
   <main class="wrap">
     <header>
       <div class="eyebrow">OFFICIAL COMMUNITY RANKINGS</div>
       <h1>ORYV TIERS</h1>
-      <p class="sub">Das gemeinsame Overall-Leaderboard der ORYVCPVP-Community.</p>
+      <p class="sub">Die offiziellen Tierlists der ORYVCPVP-Community.</p>
     </header>
     <div class="topline"></div>
+    <nav class="mode-nav" id="modeNav" aria-label="Tierlist auswählen">
+      <button class="mode-btn active" type="button" data-mode="overall">Overall</button>
+      <button class="mode-btn" type="button" data-mode="crystal">Crystal</button>
+      <button class="mode-btn" type="button" data-mode="sword">Sword</button>
+      <button class="mode-btn" type="button" data-mode="bow">Bow</button>
+      <button class="mode-btn" type="button" data-mode="axe">Axe</button>
+      <button class="mode-btn" type="button" data-mode="pot">Pot</button>
+      <button class="mode-btn" type="button" data-mode="uhc">UHC</button>
+      <button class="mode-btn" type="button" data-mode="mace">Mace</button>
+      <button class="mode-btn" type="button" data-mode="smp">SMP</button>
+      <button class="mode-btn" type="button" data-mode="nethpot">NethPot</button>
+    </nav>
     <section class="toolbar">
+      <div class="view-title" id="viewTitle">Overall Tierlist</div>
       <div class="count" id="count">Lade Rangliste …</div>
-      <div class="count">9 Spielmodi · Punkte werden automatisch berechnet</div>
     </section>
     <div class="tablebox">
       <table>
-        <thead><tr>
-          <th>Platz</th><th>Spieler</th><th>Crystal</th><th>Sword</th><th>Bow</th><th>Axe</th><th>Pot</th><th>UHC</th><th>Mace</th><th>SMP</th><th>NethPot</th><th>Punkte</th><th>Overall Title</th>
-        </tr></thead>
-        <tbody id="ranking"><tr><td colspan="13" class="empty">Rangliste wird geladen …</td></tr></tbody>
+        <thead id="tableHead"></thead>
+        <tbody id="ranking"><tr><td class="empty">Rangliste wird geladen …</td></tr></tbody>
       </table>
     </div>
-    <div class="footer"><span>ORYVCPVP · Custom Tierlist</span><a href="./admin/">Admin-Bereich ↗</a></div>
+    <div class="footer"><span>ORYVCPVP · Custom Tierlists</span><a href="./admin/">Admin-Bereich ↗</a></div>
   </main>
   <script>
     const modes = ['crystal','sword','bow','axe','pot','uhc','mace','smp','nethpot'];
+    const modeNames = {overall:'Overall',crystal:'Crystal',sword:'Sword',bow:'Bow',axe:'Axe',pot:'Pot',uhc:'UHC',mace:'Mace',smp:'SMP',nethpot:'NethPot'};
     const tierPoints = {'LT5':1,'HT5':2,'LT4':3,'HT4':4,'LT3':6,'HT3':10,'LT2':20,'HT2':30,'LT1':45,'HT1':60,'Unranked':0};
+    let allPlayers = [];
+    let activeMode = 'overall';
+    let searchTerm = '';
     function getTitle(points){
       if(points>=400)return 'Combat Grandmaster';
       if(points>=250)return 'Combat Master';
@@ -81,27 +128,59 @@
     }
     function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
     function safeTier(value){return tierPoints[value]===undefined?'Unranked':value;}
-    function render(players){
-      const rows=players.map(p=>{
-        const tierInfo=modes.map(mode=>{
-          const tier=safeTier(p[mode]);
-          const status=['standard','retired','peak'].includes(p[mode+'_status'])?p[mode+'_status']:'standard';
-          const peak=safeTier(p[mode+'_peak']);
-          const tooltip=status==='retired'?'Retired '+tier:status==='peak'?'Peak '+peak:'';
-          return {tier,status,peak,tooltip};
-        });
+    function getTierInfo(player,mode){
+      const tier=safeTier(player[mode]);
+      const status=['standard','retired','peak'].includes(player[mode+'_status'])?player[mode+'_status']:'standard';
+      const peak=safeTier(player[mode+'_peak']);
+      const effectiveTier=status==='peak'?peak:tier;
+      const label=status==='peak'?'Peak '+peak:status==='retired'?'Retired '+tier:tier;
+      return {tier,status,peak,effectiveTier,label};
+    }
+    function render(){
+      const filtered=allPlayers.filter(p=>String(p.name||'').toLowerCase().includes(searchTerm));
+      const rows=filtered.map(p=>{
+        const tierInfo=modes.map(mode=>getTierInfo(p,mode));
         const points=tierInfo.reduce((sum,item)=>sum+tierPoints[item.tier],0);
         return {...p,tierInfo,points,title:getTitle(points)};
-      }).sort((a,b)=>b.points-a.points||String(a.name||'').localeCompare(String(b.name||''),'de'));
-      document.getElementById('count').textContent=rows.length+' Spieler in der Overall-Rangliste';
-      const body=document.getElementById('ranking');
-      if(!rows.length){body.innerHTML='<tr><td colspan="13" class="empty">Noch keine Spieler eingetragen. Die Rangliste wird vom ORYV-Team gepflegt.</td></tr>';return;}
-      body.innerHTML=rows.map((p,i)=>{
-        const placeClass=i===0?'gold':i===1?'silver':i===2?'bronze':'';
-        const cells=p.tierInfo.map(item=>{const tooltipTier=item.status==='peak'?item.peak:item.tier;const hoverLabel=item.status==='peak'?'Peak '+tooltipTier:item.status==='retired'?'Retired '+item.tier:tooltipTier;const hoverText=hoverLabel+'\n'+tierPoints[tooltipTier]+' Punkte';const shownTier=item.tier==='Unranked'?'  ':item.tier;return '<td><span class="tier tier-'+item.tier+'" data-tooltip="'+escapeHtml(hoverText)+'" title="'+escapeHtml(hoverText)+'" aria-label="'+escapeHtml(hoverText)+'">'+shownTier+'</span></td>';}).join('');
-        const head='https://mc-heads.net/avatar/'+encodeURIComponent(String(p.name||''))+'/64';
-        return '<tr><td class="place '+placeClass+'">#'+(i+1)+'</td><td class="player-cell"><div class="player"><img class="head" src="'+head+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span>'+escapeHtml(p.name)+'</span></div></td>'+cells+'<td class="points">'+p.points+'</td><td><span class="title">'+p.title+'</span></td></tr>';
-      }).join('');
+      });
+      if(activeMode==='overall'){
+        rows.sort((a,b)=>b.points-a.points||String(a.name||'').localeCompare(String(b.name||''),'de'));
+        document.getElementById('viewTitle').textContent='Overall Tierlist';
+        document.getElementById('tableHead').innerHTML='<tr><th>Platz</th><th>Spieler</th><th>Crystal</th><th>Sword</th><th>Bow</th><th>Axe</th><th>Pot</th><th>UHC</th><th>Mace</th><th>SMP</th><th>NethPot</th><th>Punkte</th><th>Overall Title</th></tr>';
+        document.querySelector('table').style.minWidth='1180px';
+        document.getElementById('count').textContent=rows.length+' Spieler · Gesamtpunkte';
+        document.getElementById('ranking').innerHTML=rows.length?rows.map((p,i)=>{
+          const placeClass=i===0?'gold':i===1?'silver':i===2?'bronze':'';
+          const cells=p.tierInfo.map(item=>tierCell(item,false)).join('');
+          const head='https://mc-heads.net/avatar/'+encodeURIComponent(String(p.name||''))+'/64';
+          return '<tr><td class="place '+placeClass+'">#'+(i+1)+'</td><td class="player-cell">'+playerCell(p,head)+'</td>'+cells+'<td class="points">'+p.points+'</td><td><span class="title">'+p.title+'</span></td></tr>';
+        }).join(''):'<tr><td colspan="13" class="empty">Keine Spieler gefunden.</td></tr>';
+      }else{
+        rows.sort((a,b)=>tierPoints[b.tierInfo[modes.indexOf(activeMode)].effectiveTier]-tierPoints[a.tierInfo[modes.indexOf(activeMode)].effectiveTier]||String(a.name||'').localeCompare(String(b.name||''),'de'));
+        document.getElementById('viewTitle').textContent=modeNames[activeMode]+' Tierlist';
+        document.getElementById('tableHead').innerHTML='<tr><th>Platz</th><th>Spieler</th><th>'+modeNames[activeMode]+' Tier</th><th>Punkte</th></tr>';
+        document.querySelector('table').style.minWidth='620px';
+        document.getElementById('count').textContent=rows.length+' Spieler · '+modeNames[activeMode]+'-Punkte';
+        document.getElementById('ranking').innerHTML=rows.length?rows.map((p,i)=>{
+          const info=getTierInfo(p,activeMode);
+          const score=tierPoints[info.effectiveTier];
+          const placeClass=i===0?'gold':i===1?'silver':i===2?'bronze':'';
+          const head='https://mc-heads.net/avatar/'+encodeURIComponent(String(p.name||''))+'/64';
+          return '<tr><td class="place '+placeClass+'">#'+(i+1)+'</td><td class="player-cell">'+playerCell(p,head)+'</td>'+tierCell(info,true)+'<td class="points">'+score+'</td></tr>';
+        }).join(''):'<tr><td colspan="4" class="empty">Keine Spieler gefunden.</td></tr>';
+      }
+      document.querySelectorAll('.mode-btn').forEach(button=>button.classList.toggle('active',button.dataset.mode===activeMode));
+    }
+    function playerCell(player,head){
+      return '<div class="player"><img class="head" src="'+head+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span>'+escapeHtml(player.name)+'</span></div>';
+    }
+    function tierCell(item,showEffective){
+      const displayTier=showEffective?item.effectiveTier:item.tier;
+      const hoverTier=item.status==='peak'?item.peak:item.tier;
+      const hoverLabel=item.status==='peak'?'Peak '+hoverTier:item.status==='retired'?'Retired '+item.tier:hoverTier;
+      const hoverText=hoverLabel+'\n'+tierPoints[hoverTier]+' Punkte';
+      const shownTier=displayTier==='Unranked'?'  ':displayTier;
+      return '<td><span class="tier tier-'+displayTier+'" data-tooltip="'+escapeHtml(hoverText)+'" aria-label="'+escapeHtml(hoverText)+'">'+shownTier+'</span></td>';
     }
     const hoverTip=document.createElement('div');
     hoverTip.style.cssText='position:fixed;left:0;top:0;z-index:99999;pointer-events:none;padding:8px 14px;border:1px solid #a855f7;border-radius:8px;background:#171124;color:#f7f1ff;font:800 12px Inter,system-ui,sans-serif;box-shadow:0 6px 24px #0009;white-space:pre-line;text-align:center;line-height:1.5;opacity:0;transform:translate(-50%,12px);transition:opacity .18s ease,transform .18s ease';
@@ -123,7 +202,23 @@
         hoverTip.style.transform='translate(-50%,12px)';
       }
     });
-        fetch('./data/players.json').then(r=>{if(!r.ok)throw new Error('Daten nicht gefunden');return r.json();}).then(data=>render(Array.isArray(data)?data:[])).catch(()=>{document.getElementById('count').textContent='Rangliste konnte nicht geladen werden';document.getElementById('ranking').innerHTML='<tr><td colspan="13" class="empty">Die Rangliste ist gerade nicht verfügbar.</td></tr>';});
+    document.getElementById('modeNav').addEventListener('click',event=>{
+      const button=event.target.closest('.mode-btn');
+      if(!button)return;
+      activeMode=button.dataset.mode;
+      render();
+    });
+    document.getElementById('playerSearch').addEventListener('input',event=>{
+      searchTerm=event.target.value.trim().toLowerCase();
+      render();
+    });
+    fetch('./data/players.json').then(r=>{if(!r.ok)throw new Error('Daten nicht gefunden');return r.json();}).then(data=>{
+      allPlayers=Array.isArray(data)?data:[];
+      render();
+    }).catch(()=>{
+      document.getElementById('count').textContent='Rangliste konnte nicht geladen werden';
+      document.getElementById('ranking').innerHTML='<tr><td colspan="13" class="empty">Die Rangliste ist gerade nicht verfügbar.</td></tr>';
+    });
   </script>
 </body>
 </html>
