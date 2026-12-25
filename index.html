@@ -126,7 +126,7 @@
     </header>
     <div class="topline"></div>
     <nav class="mode-nav" id="modeNav" aria-label="Tierlist auswählen">
-      <button class="mode-btn active" type="button" data-mode="overall">Overall</button>
+      <button class="mode-btn active" type="button" data-mode="overall"><span class="overall-icon" aria-hidden="true">🏆</span>Overall</button>
       <button class="mode-btn" type="button" data-mode="crystal"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/end_crystal.png" alt="" loading="lazy">Crystal</button>
       <button class="mode-btn" type="button" data-mode="sword"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/diamond_sword.png" alt="" loading="lazy">Sword</button>
       <button class="mode-btn" type="button" data-mode="bow"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/bow.png" alt="" loading="lazy">Bow</button>
@@ -224,7 +224,7 @@
         rows.sort((a,b)=>b.points-a.points||String(a.name||'').localeCompare(String(b.name||''),'de'));
         let overallRank=0,lastOverallPoints=null;
         rows.forEach(p=>{if(lastOverallPoints===null||p.points!==lastOverallPoints)overallRank++;p.rank=overallRank;lastOverallPoints=p.points;});
-        document.getElementById('viewTitle').innerHTML='Overall Tierlist';
+        document.getElementById('viewTitle').innerHTML='<span class="mode-heading"><span class="overall-icon" aria-hidden="true">🏆</span>Overall</span> Tierlist';
         document.getElementById('tableHead').innerHTML='<tr><th>Platz</th><th>Spieler</th>'+modes.map(mode=>'<th>'+modeHeading(mode)+'</th>').join('')+'<th>Punkte</th><th>Overall Title</th></tr>';
         document.querySelector('table').style.minWidth='1180px';
         document.getElementById('count').textContent=rows.length+' Spieler · Gesamtpunkte';
