@@ -27,7 +27,7 @@
     .sub{color:var(--muted);margin:0}
     .topline{height:1px;background:linear-gradient(90deg,transparent,var(--purple),var(--pink),transparent);margin:20px 0 24px}
     .mode-nav{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:2px 2px 12px;margin-bottom:12px;scrollbar-width:thin;scrollbar-color:#654080 transparent}
-    .mode-btn{flex:none;border:1px solid #3a2a4d;background:#171124;color:#cbbbd9;border-radius:9px;padding:9px 14px;font:800 12px Inter,system-ui,sans-serif;cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .18s}
+    .mode-btn{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid #3a2a4d;background:#171124;color:#cbbbd9;border-radius:9px;padding:9px 14px;font:800 12px Inter,system-ui,sans-serif;cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .18s}\n    .mode-icon{width:20px;height:20px;object-fit:contain;image-rendering:pixelated;vertical-align:middle;flex:none}\n    .mode-heading{display:inline-flex;align-items:center;justify-content:center;gap:6px}
     .mode-btn:hover{border-color:#a855f7;color:#fff;transform:translateY(-1px)}
     .mode-btn.active{background:linear-gradient(110deg,#7e22ce55,#ec489933);border-color:#b56bea;color:#fff;box-shadow:0 0 18px #a855f722}
     .toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:4px 0 14px}
@@ -129,7 +129,7 @@
       <button class="mode-btn active" type="button" data-mode="overall">Overall</button>
       <button class="mode-btn" type="button" data-mode="crystal">Crystal</button>
       <button class="mode-btn" type="button" data-mode="sword">Sword</button>
-      <button class="mode-btn" type="button" data-mode="bow">Bow</button>
+      <button class="mode-btn" type="button" data-mode="bow"><img class="mode-icon" src="https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/bow.png" alt="">Bow</button>
       <button class="mode-btn" type="button" data-mode="axe">Axe</button>
       <button class="mode-btn" type="button" data-mode="pot">Pot</button>
       <button class="mode-btn" type="button" data-mode="uhc">UHC</button>
@@ -222,7 +222,7 @@
         let overallRank=0,lastOverallPoints=null;
         rows.forEach(p=>{if(lastOverallPoints===null||p.points!==lastOverallPoints)overallRank++;p.rank=overallRank;lastOverallPoints=p.points;});
         document.getElementById('viewTitle').textContent='Overall Tierlist';
-        document.getElementById('tableHead').innerHTML='<tr><th>Platz</th><th>Spieler</th><th>Crystal</th><th>Sword</th><th>Bow</th><th>Axe</th><th>Pot</th><th>UHC</th><th>Mace</th><th>SMP</th><th>NethPot</th><th>Punkte</th><th>Overall Title</th></tr>';
+        document.getElementById('tableHead').innerHTML='<tr><th>Platz</th><th>Spieler</th><th>Crystal</th><th>Sword</th><th><span class="mode-heading"><img class="mode-icon" src="https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/bow.png" alt="">Bow</span></th><th>Axe</th><th>Pot</th><th>UHC</th><th>Mace</th><th>SMP</th><th>NethPot</th><th>Punkte</th><th>Overall Title</th></tr>';
         document.querySelector('table').style.minWidth='1180px';
         document.getElementById('count').textContent=rows.length+' Spieler · Gesamtpunkte';
         document.getElementById('ranking').innerHTML=rows.length?rows.map((p,i)=>{
@@ -322,7 +322,7 @@
         const label=info.status==='peak'?'Peak '+hoverTier:info.status==='retired'?'Retired '+info.tier:hoverTier;
         const tip=label+'\n'+tierPoints[hoverTier]+' Punkte';
         const shown=display==='Unranked'?'  ':display;
-        return '<div class="profile-tier"><div class="profile-tier-name">'+modeNames[mode]+'</div><span class="tier tier-'+display+'" data-tooltip="'+escapeHtml(tip)+'">'+shown+'</span><div class="profile-tier-points">'+tierPoints[info.effectiveTier]+' Punkte</div></div>';
+        return '<div class="profile-tier"><div class="profile-tier-name">'+(mode==='bow'?'<span class="mode-heading"><img class="mode-icon" src="https://mcasset.cloud/1.21.4/assets/minecraft/textures/item/bow.png" alt="">Bow</span>':modeNames[mode])+'</div><span class="tier tier-'+display+'" data-tooltip="'+escapeHtml(tip)+'">'+shown+'</span><div class="profile-tier-points">'+tierPoints[info.effectiveTier]+' Punkte</div></div>';
       }).join('');
       profileOverlay.classList.add('open');
       document.body.style.overflow='hidden';
