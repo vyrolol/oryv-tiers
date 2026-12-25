@@ -27,7 +27,7 @@
     .sub{color:var(--muted);margin:0}
     .topline{height:1px;background:linear-gradient(90deg,transparent,var(--purple),var(--pink),transparent);margin:20px 0 24px}
     .mode-nav{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:2px 2px 12px;margin-bottom:12px;scrollbar-width:thin;scrollbar-color:#654080 transparent}
-    .mode-btn{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid #3a2a4d;background:#171124;color:#cbbbd9;border-radius:9px;padding:9px 14px;font:800 12px Inter,system-ui,sans-serif;cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .18s}\n    .mode-icon{width:20px;height:20px;object-fit:contain;image-rendering:pixelated;vertical-align:middle;flex:none}\n    .mode-heading{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+    .mode-btn{flex:none;display:inline-flex;align-items:center;gap:7px;border:1px solid #3a2a4d;background:#171124;color:#cbbbd9;border-radius:9px;padding:9px 14px;font:800 12px Inter,system-ui,sans-serif;cursor:pointer;transition:background .18s,border-color .18s,color .18s,transform .18s}\n    .mode-icon{width:22px;height:22px;object-fit:contain;image-rendering:pixelated;vertical-align:middle;flex:none}.mode-icon-official{image-rendering:auto;padding:2px;box-sizing:border-box;background:#e9e5ef;border:1px solid #ffffff35;border-radius:5px}\n    .mode-heading{display:inline-flex;align-items:center;justify-content:center;gap:6px}
     .mode-btn:hover{border-color:#a855f7;color:#fff;transform:translateY(-1px)}
     .mode-btn.active{background:linear-gradient(110deg,#7e22ce55,#ec489933);border-color:#b56bea;color:#fff;box-shadow:0 0 18px #a855f722}
     .toolbar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:4px 0 14px}
@@ -131,11 +131,11 @@
       <button class="mode-btn" type="button" data-mode="sword"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/diamond.png" alt="" loading="lazy">Sword</button>
       <button class="mode-btn" type="button" data-mode="bow"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/string.png" alt="" loading="lazy">Bow</button>
       <button class="mode-btn" type="button" data-mode="axe"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/iron_ingot.png" alt="" loading="lazy">Axe</button>
-      <button class="mode-btn" type="button" data-mode="pot"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/splash_potion.png" alt="" loading="lazy">Pot</button>
-      <button class="mode-btn" type="button" data-mode="uhc"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/golden_apple.png" alt="" loading="lazy">UHC</button>
+      <button class="mode-btn" type="button" data-mode="pot"><img class="mode-icon" src="https://mctiers.net/tier_icons/pot.svg?v=2" alt="" loading="lazy">Pot</button>
+      <button class="mode-btn" type="button" data-mode="uhc"><img class="mode-icon" src="https://mctiers.net/tier_icons/uhc.svg?v=2" alt="" loading="lazy">UHC</button>
       <button class="mode-btn" type="button" data-mode="mace"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/wind_charge.png" alt="" loading="lazy">Mace</button>
-      <button class="mode-btn" type="button" data-mode="smp"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/oak_sapling.png" alt="" loading="lazy">SMP</button>
-      <button class="mode-btn" type="button" data-mode="nethpot"><img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/netherite_ingot.png" alt="" loading="lazy">NethPot</button>
+      <button class="mode-btn" type="button" data-mode="smp"><img class="mode-icon" src="https://mctiers.net/tier_icons/smp.svg?v=2" alt="" loading="lazy">SMP</button>
+      <button class="mode-btn" type="button" data-mode="nethpot"><img class="mode-icon" src="https://mctiers.net/tier_icons/nethop.svg?v=2" alt="" loading="lazy">NethPot</button>
     </nav>
     <section class="toolbar">
       <div class="view-title" id="viewTitle">Overall Tierlist</div>
@@ -164,8 +164,8 @@
   <script>
     const modes = ['crystal','sword','bow','axe','pot','uhc','mace','smp','nethpot'];
     const modeNames = {overall:'Overall',crystal:'Crystal',sword:'Sword',bow:'Bow',axe:'Axe',pot:'Pot',uhc:'UHC',mace:'Mace',smp:'SMP',nethpot:'NethPot'};
-    const modeIconFiles = {crystal:'end_crystal.png',sword:'diamond.png',bow:'string.png',axe:'iron_ingot.png',pot:'splash_potion.png',uhc:'golden_apple.png',mace:'wind_charge.png',smp:'oak_sapling.png',nethpot:'netherite_ingot.png'};
-    function modeIcon(mode){const file=modeIconFiles[mode];return file?'<img class="mode-icon" src="https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/'+file+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'';}
+    const modeIconSources = {crystal:{url:'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/end_crystal.png'},sword:{url:'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/diamond.png'},bow:{url:'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/string.png'},axe:{url:'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/iron_ingot.png'},pot:{url:'https://mctiers.net/tier_icons/pot.svg?v=2',official:true},uhc:{url:'https://mctiers.net/tier_icons/uhc.svg?v=2',official:true},mace:{url:'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/item/wind_charge.png'},smp:{url:'https://mctiers.net/tier_icons/smp.svg?v=2',official:true},nethpot:{url:'https://mctiers.net/tier_icons/nethop.svg?v=2',official:true},vanilla:{url:'https://mctiers.net/tier_icons/vanilla.svg?v=2',official:true}};
+    function modeIcon(mode){const icon=modeIconSources[mode];return icon?'<img class="mode-icon'+(icon.official?' mode-icon-official':'')+'" src="'+icon.url+'" alt="" loading="lazy" onerror="this.style.display=\'none\'">':'';}
     function modeHeading(mode){return '<span class="mode-heading">'+modeIcon(mode)+escapeHtml(modeNames[mode]||mode)+'</span>';}
     const tierPoints = {'LT5':1,'HT5':2,'LT4':3,'HT4':4,'LT3':6,'HT3':10,'LT2':20,'HT2':30,'LT1':45,'HT1':60,'Unranked':0};
     let allPlayers = [];
