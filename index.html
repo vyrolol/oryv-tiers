@@ -58,6 +58,28 @@
     .empty{text-align:center;color:var(--muted);padding:48px 20px}
     .footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#82748f;font-size:12px;margin-top:18px}
     .footer a{color:#c084fc;text-decoration:none}.footer a:hover{color:#f0abfc}
+
+    .search-wrap{position:relative}
+    .search-error{position:absolute;right:0;top:calc(100% + 9px);z-index:30;background:#3b101b;border:1px solid #ef4444;color:#fecaca;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 8px 24px #0008;opacity:0;transform:translateY(-5px);pointer-events:none;transition:opacity .18s,transform .18s}
+    .search-error.show{opacity:1;transform:translateY(0)}
+    .profile-overlay{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:24px;background:#05030bcc;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+    .profile-overlay.open{display:flex;animation:overlayIn .2s ease both}
+    @keyframes overlayIn{from{opacity:0}to{opacity:1}}
+    .profile-card{position:relative;width:min(100%,1100px);aspect-ratio:16/9;min-height:440px;max-height:calc(100vh - 48px);overflow:hidden;border:1px solid #8b5cf688;border-radius:22px;background:radial-gradient(ellipse at 50% 5%,#642c91aa,transparent 48%),linear-gradient(145deg,#191126,#0b0912 72%);box-shadow:0 30px 100px #000b;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(20px,4vw,48px)}
+    .profile-card:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#c084fc0b 50%,transparent 80%);pointer-events:none}
+    .profile-close{position:absolute;right:18px;top:16px;width:38px;height:38px;border:1px solid #ffffff25;border-radius:10px;background:#ffffff0c;color:#fff;font-size:22px;cursor:pointer;z-index:2}
+    .profile-close:hover{background:#a855f733;border-color:#c084fc}
+    .profile-kicker{font-size:10px;letter-spacing:4px;color:#c4a4df;font-weight:900;z-index:1}
+    .profile-head{width:clamp(74px,10vw,112px);height:clamp(74px,10vw,112px);image-rendering:pixelated;border-radius:15px;border:2px solid #c084fc;box-shadow:0 0 35px #a855f766;margin-top:12px;background:#ffffff10;z-index:1}
+    .profile-name{font-size:clamp(23px,3vw,38px);font-weight:1000;letter-spacing:.5px;margin:9px 0 0;z-index:1}
+    .profile-title{margin-top:12px;padding:8px 18px;border:1px solid #c084fc88;border-radius:999px;background:linear-gradient(100deg,#7e22ce55,#ec489944);color:#f0d7ff;font-size:clamp(12px,1.5vw,16px);font-weight:950;box-shadow:0 0 24px #a855f722;z-index:1}
+    .profile-points{margin-top:7px;color:#c4b5d0;font-size:12px;z-index:1}
+    .profile-tiers{width:100%;margin-top:auto;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;z-index:1}
+    .profile-tier{min-width:0;text-align:center;padding:10px 4px 9px;border:1px solid #ffffff18;background:#ffffff08;border-radius:11px}
+    .profile-tier-name{font-size:10px;color:#bba8cf;font-weight:900;letter-spacing:.5px;margin-bottom:8px}
+    .profile-tier .tier{min-width:0;width:100%;padding:7px 2px;font-size:clamp(9px,1vw,12px)}
+    .profile-tier-points{font-size:10px;color:#c4b5d0;margin-top:7px;font-weight:800}
+    @media(max-width:760px){.profile-overlay{padding:12px}.profile-card{aspect-ratio:auto;min-height:0;max-height:calc(100vh - 24px);padding:30px 14px 18px}.profile-tiers{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}.profile-tier{padding:8px 5px}}
     @media(max-width:650px){.sitebar{width:calc(100% - 20px);min-height:70px}.brand-mark{width:38px;height:38px}.brand-name{font-size:17px}.brand-sub{font-size:8px}.search-wrap{width:min(220px,52vw)}.search{padding:9px 10px 9px 35px;font-size:13px}.wrap{width:calc(100% - 20px);padding-top:16px}header{padding-top:20px}.tablebox{border-radius:12px}.mode-btn{padding:8px 11px}}
     @media(max-width:390px){.brand-sub{letter-spacing:1.5px}.brand{gap:7px}.brand-mark{width:33px;height:33px}.brand-name{font-size:15px}.search-wrap{width:46vw}}
   </style>
@@ -76,7 +98,7 @@
     </a>
     <label class="search-wrap">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
-      <input class="search" id="playerSearch" type="search" placeholder="Spieler suchen..." autocomplete="off" aria-label="Spieler suchen">
+      <input class="search" id="playerSearch" type="search" placeholder="Spieler suchen..." autocomplete="off" aria-label="Spieler suchen"><span class="search-error" id="searchError" role="status">Spieler nicht gefunden</span>
     </label>
   </nav>
   <main class="wrap">
@@ -110,6 +132,17 @@
     </div>
     <div class="footer"><span>ORYVCPVP · Custom Tierlists</span><a href="./admin/">Admin-Bereich ↗</a></div>
   </main>
+  <div class="profile-overlay" id="profileOverlay" role="dialog" aria-modal="true" aria-label="Spielerprofil">
+    <section class="profile-card">
+      <button class="profile-close" id="profileClose" type="button" aria-label="Profil schließen">×</button>
+      <div class="profile-kicker">ORYV CPVP PLAYER PROFILE</div>
+      <img class="profile-head" id="profileHead" src="" alt="Spielerkopf">
+      <div class="profile-name" id="profileName"></div>
+      <div class="profile-title" id="profileTitle"></div>
+      <div class="profile-points" id="profilePoints"></div>
+      <div class="profile-tiers" id="profileTiers"></div>
+    </section>
+  </div>
   <script>
     const modes = ['crystal','sword','bow','axe','pot','uhc','mace','smp','nethpot'];
     const modeNames = {overall:'Overall',crystal:'Crystal',sword:'Sword',bow:'Bow',axe:'Axe',pot:'Pot',uhc:'UHC',mace:'Mace',smp:'SMP',nethpot:'NethPot'};
@@ -208,9 +241,60 @@
       activeMode=button.dataset.mode;
       render();
     });
-    document.getElementById('playerSearch').addEventListener('input',event=>{
-      searchTerm=event.target.value.trim().toLowerCase();
-      render();
+    const searchInput=document.getElementById('playerSearch');
+    const searchError=document.getElementById('searchError');
+    const profileOverlay=document.getElementById('profileOverlay');
+    function openPlayerProfile(player){
+      const infos=modes.map(mode=>({mode,info:getTierInfo(player,mode)}));
+      const total=infos.reduce((sum,item)=>sum+tierPoints[item.info.tier],0);
+      document.getElementById('profileHead').src='https://mc-heads.net/avatar/'+encodeURIComponent(String(player.name||''))+'/128';
+      document.getElementById('profileName').textContent=player.name||'Unbekannt';
+      document.getElementById('profileTitle').textContent=getTitle(total);
+      document.getElementById('profilePoints').textContent=total+' Overall-Punkte';
+      document.getElementById('profileTiers').innerHTML=infos.map(({mode,info})=>{
+        const display=info.effectiveTier;
+        const hoverTier=info.status==='peak'?info.peak:info.tier;
+        const label=info.status==='peak'?'Peak '+hoverTier:info.status==='retired'?'Retired '+info.tier:hoverTier;
+        const tip=label+'\\n'+tierPoints[hoverTier]+' Punkte';
+        const shown=display==='Unranked'?'  ':display;
+        return '<div class="profile-tier"><div class="profile-tier-name">'+modeNames[mode]+'</div><span class="tier tier-'+display+'" data-tooltip="'+escapeHtml(tip)+'">'+shown+'</span><div class="profile-tier-points">'+tierPoints[info.effectiveTier]+' Punkte</div></div>';
+      }).join('');
+      profileOverlay.classList.add('open');
+      document.body.style.overflow='hidden';
+      searchError.classList.remove('show');
+    }
+    function closePlayerProfile(){
+      profileOverlay.classList.remove('open');
+      document.body.style.overflow='';
+    }
+    searchInput.addEventListener('keydown',event=>{
+      if(event.key!=='Enter')return;
+      event.preventDefault();
+      const query=searchInput.value.trim().toLowerCase();
+      if(!query){searchError.textContent='Bitte Spielernamen eingeben';searchError.classList.add('show');return;}
+      const found=allPlayers.find(player=>String(player.name||'').toLowerCase()===query);
+      if(!found){searchError.textContent='Spieler nicht gefunden';searchError.classList.add('show');return;}
+      openPlayerProfile(found);
+    });
+    searchInput.addEventListener('input',()=>searchError.classList.remove('show'));
+    document.getElementById('profileClose').addEventListener('click',closePlayerProfile);
+    profileOverlay.addEventListener('click',event=>{if(event.target===profileOverlay)closePlayerProfile();});
+    document.addEventListener('keydown',event=>{if(event.key==='Escape')closePlayerProfile();});
+    document.getElementById('profileTiers').addEventListener('pointerover',event=>{
+      const tier=event.target.closest('.tier');
+      if(!tier)return;
+      hoverTip.textContent=tier.dataset.tooltip||tier.textContent.trim();
+      const rect=tier.getBoundingClientRect();
+      hoverTip.style.left=(rect.left+rect.width/2)+'px';
+      hoverTip.style.top=(rect.top-hoverTip.offsetHeight-9)+'px';
+      hoverTip.style.opacity='1';
+      hoverTip.style.transform='translate(-50%,0)';
+    });
+    document.getElementById('profileTiers').addEventListener('pointerout',event=>{
+      if(event.target.closest('.tier')&&!event.relatedTarget?.closest('.tier')){
+        hoverTip.style.opacity='0';
+        hoverTip.style.transform='translate(-50%,12px)';
+      }
     });
     fetch('./data/players.json').then(r=>{if(!r.ok)throw new Error('Daten nicht gefunden');return r.json();}).then(data=>{
       allPlayers=Array.isArray(data)?data:[];
