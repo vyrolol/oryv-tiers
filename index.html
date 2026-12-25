@@ -62,10 +62,10 @@
     .search-wrap{position:relative}
     .search-error{position:absolute;right:0;top:calc(100% + 9px);z-index:30;background:#3b101b;border:1px solid #ef4444;color:#fecaca;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 8px 24px #0008;opacity:0;transform:translateY(-5px);pointer-events:none;transition:opacity .18s,transform .18s}
     .search-error.show{opacity:1;transform:translateY(0)}
-    .profile-overlay{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:24px;background:#05030bcc;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+    .profile-overlay{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:24px;background:#05030bcc;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
     .profile-overlay.open{display:flex;animation:overlayIn .2s ease both}
     @keyframes overlayIn{from{opacity:0}to{opacity:1}}
-    .profile-card{position:relative;width:min(100%,920px);aspect-ratio:16/9;min-height:440px;max-height:calc(100vh - 48px);overflow:hidden;border:1px solid #8b5cf688;border-radius:22px;background:radial-gradient(ellipse at 50% 5%,#642c91aa,transparent 48%),linear-gradient(145deg,#191126,#0b0912 72%);box-shadow:0 30px 100px #000b;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(20px,4vw,48px)}
+    .profile-card{position:relative;width:min(100%,1100px);aspect-ratio:16/9;min-height:440px;max-height:calc(100vh - 48px);overflow:hidden;border:1px solid #8b5cf688;border-radius:22px;background:radial-gradient(ellipse at 50% 5%,#642c91aa,transparent 48%),linear-gradient(145deg,#191126,#0b0912 72%);box-shadow:0 30px 100px #000b;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(20px,4vw,48px)}
     .profile-card:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#c084fc0b 50%,transparent 80%);pointer-events:none}
     .profile-close{position:absolute;right:18px;top:16px;width:38px;height:38px;border:1px solid #ffffff25;border-radius:10px;background:#ffffff0c;color:#fff;font-size:22px;cursor:pointer;z-index:2}
     .profile-close:hover{background:#a855f733;border-color:#c084fc}
@@ -185,7 +185,7 @@
         document.getElementById('ranking').innerHTML=rows.length?rows.map((p,i)=>{
           const placeClass=i===0?'gold':i===1?'silver':i===2?'bronze':'';
           const cells=p.tierInfo.map(item=>tierCell(item,false)).join('');
-          const head='https://minotar.net/helm/'+encodeURIComponent(String(p.name||''))+'/64.png';
+          const head='https://mc-heads.net/avatar/'+encodeURIComponent(String(p.name||''))+'/64';
           return '<tr><td class="place '+placeClass+'">#'+(i+1)+'</td><td class="player-cell">'+playerCell(p,head)+'</td>'+cells+'<td class="points">'+p.points+'</td><td><span class="title">'+p.title+'</span></td></tr>';
         }).join(''):'<tr><td colspan="13" class="empty">Keine Spieler gefunden.</td></tr>';
       }else{
@@ -247,11 +247,7 @@
     function openPlayerProfile(player){
       const infos=modes.map(mode=>({mode,info:getTierInfo(player,mode)}));
       const total=infos.reduce((sum,item)=>sum+tierPoints[item.info.tier],0);
-      const profileHead=document.getElementById('profileHead');
-      profileHead.dataset.fallback='';
-      profileHead.style.visibility='visible';
-      profileHead.onerror=()=>{if(!profileHead.dataset.fallback){profileHead.dataset.fallback='1';profileHead.src='https://mc-heads.net/avatar/'+encodeURIComponent(String(player.name||''))+'/128';}else{profileHead.style.visibility='hidden';}};
-      profileHead.src='https://minotar.net/helm/'+encodeURIComponent(String(player.name||''))+'/128.png';
+      document.getElementById('profileHead').src='https://mc-heads.net/avatar/'+encodeURIComponent(String(player.name||''))+'/128';
       document.getElementById('profileName').textContent=player.name||'Unbekannt';
       document.getElementById('profileTitle').textContent=getTitle(total);
       document.getElementById('profilePoints').textContent=total+' Overall-Punkte';
