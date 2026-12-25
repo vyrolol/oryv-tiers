@@ -24,7 +24,10 @@
     "smp_peak": "Unranked",
     "nethpot": "HT4",
     "nethpot_status": "standard",
-    "nethpot_peak": "Unranked"
+    "nethpot_peak": "Unranked",
+    "bow": "Unranked",
+    "bow_status": "standard",
+    "bow_peak": "Unranked"
   },
   {
     "name": "D4VIII",
@@ -51,7 +54,10 @@
     "smp_peak": "Unranked",
     "nethpot": "LT3",
     "nethpot_status": "standard",
-    "nethpot_peak": "Unranked"
+    "nethpot_peak": "Unranked",
+    "bow": "Unranked",
+    "bow_status": "standard",
+    "bow_peak": "Unranked"
   },
   {
     "name": "cihbank",
@@ -78,7 +84,10 @@
     "smp_peak": "Unranked",
     "nethpot": "Unranked",
     "nethpot_status": "standard",
-    "nethpot_peak": "Unranked"
+    "nethpot_peak": "Unranked",
+    "bow": "Unranked",
+    "bow_status": "standard",
+    "bow_peak": "Unranked"
   },
   {
     "name": "Niruki",
@@ -105,7 +114,10 @@
     "smp_status": "standard",
     "smp_peak": "Unranked",
     "nethpot_status": "standard",
-    "nethpot_peak": "Unranked"
+    "nethpot_peak": "Unranked",
+    "bow": "Unranked",
+    "bow_status": "standard",
+    "bow_peak": "Unranked"
   },
   {
     "name": "UniverxeCatTV",
@@ -132,7 +144,10 @@
     "smp_status": "standard",
     "smp_peak": "Unranked",
     "nethpot_status": "standard",
-    "nethpot_peak": "Unranked"
+    "nethpot_peak": "Unranked",
+    "bow": "Unranked",
+    "bow_status": "standard",
+    "bow_peak": "Unranked"
   },
   {
     "name": "Smashback14",
@@ -159,7 +174,10 @@
     "smp_status": "standard",
     "smp_peak": "Unranked",
     "nethpot_status": "standard",
-    "nethpot_peak": "Unranked"
+    "nethpot_peak": "Unranked",
+    "bow": "Unranked",
+    "bow_status": "standard",
+    "bow_peak": "Unranked"
   },
   {
     "name": "SolarOrc",
@@ -186,7 +204,10 @@
     "smp_status": "standard",
     "smp_peak": "Unranked",
     "nethpot_status": "standard",
-    "nethpot_peak": "Unranked"
+    "nethpot_peak": "Unranked",
+    "bow": "Unranked",
+    "bow_status": "standard",
+    "bow_peak": "Unranked"
   },
   {
     "name": "Yuunix",
@@ -213,7 +234,10 @@
     "smp_status": "standard",
     "smp_peak": "Unranked",
     "nethpot_status": "standard",
-    "nethpot_peak": "Unranked"
+    "nethpot_peak": "Unranked",
+    "bow": "Unranked",
+    "bow_status": "standard",
+    "bow_peak": "Unranked"
   },
   {
     "name": "rainfroq",
@@ -240,7 +264,10 @@
     "smp_status": "standard",
     "smp_peak": "Unranked",
     "nethpot_status": "standard",
-    "nethpot_peak": "Unranked"
+    "nethpot_peak": "Unranked",
+    "bow": "Unranked",
+    "bow_status": "standard",
+    "bow_peak": "Unranked"
   },
   {
     "name": "CrazyNOPE",
@@ -267,7 +294,10 @@
     "smp_peak": "Unranked",
     "nethpot": "Unranked",
     "nethpot_status": "standard",
-    "nethpot_peak": "Unranked"
+    "nethpot_peak": "Unranked",
+    "bow": "Unranked",
+    "bow_status": "standard",
+    "bow_peak": "Unranked"
   },
   {
     "name": "TriDanYT",
@@ -294,7 +324,10 @@
     "smp_peak": "Unranked",
     "nethpot": "Unranked",
     "nethpot_status": "standard",
-    "nethpot_peak": "Unranked"
+    "nethpot_peak": "Unranked",
+    "bow": "Unranked",
+    "bow_status": "standard",
+    "bow_peak": "Unranked"
   },
   {
     "name": "Basti037",
@@ -321,7 +354,10 @@
     "smp_peak": "Unranked",
     "nethpot": "Unranked",
     "nethpot_status": "standard",
-    "nethpot_peak": "Unranked"
+    "nethpot_peak": "Unranked",
+    "bow": "Unranked",
+    "bow_status": "standard",
+    "bow_peak": "Unranked"
   },
   {
     "name": "Madlain27",
@@ -348,7 +384,10 @@
     "smp_peak": "Unranked",
     "nethpot": "Unranked",
     "nethpot_status": "standard",
-    "nethpot_peak": "Unranked"
+    "nethpot_peak": "Unranked",
+    "bow": "Unranked",
+    "bow_status": "standard",
+    "bow_peak": "Unranked"
   },
   {
     "name": "dinopro222",
@@ -375,6 +414,9 @@
     "smp_peak": "Unranked",
     "nethpot": "Unranked",
     "nethpot_status": "standard",
-    "nethpot_peak": "Unranked"
+    "nethpot_peak": "Unranked",
+    "bow": "Unranked",
+    "bow_status": "standard",
+    "bow_peak": "Unranked"
   }
 ]
