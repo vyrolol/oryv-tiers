@@ -36,7 +36,7 @@
     .tier-HT3{color:#CD9A6A;background:#CD9A6A1a;border-color:#CD9A6A88}
     .tier-LT3{color:#8C5A35;background:#8C5A3522;border-color:#8C5A3588}
     .tier-HT4,.tier-LT4,.tier-HT5,.tier-LT5{color:#555B66;background:#555B661a;border-color:#555B6688}
-    .tier-Unranked{color:#a79ab8;background:#a79ab81a;border-color:#a79ab855}
+    .tier-Unranked{color:#3f3f46;background:#3f3f461a;border-color:#3f3f4688}
     .points{font-weight:950;color:#f0abfc;font-variant-numeric:tabular-nums}
     .title{display:inline-block;padding:6px 9px;border-radius:8px;background:linear-gradient(100deg,#7e22ce33,#ec489933);border:1px solid #c084fc55;color:#f0d7ff;font-size:11px;font-weight:900}
     .empty{text-align:center;color:var(--muted);padding:48px 20px}
@@ -95,16 +95,16 @@
       }).sort((a,b)=>b.points-a.points||String(a.name||'').localeCompare(String(b.name||''),'de'));
       document.getElementById('count').textContent=rows.length+' Spieler in der Overall-Rangliste';
       const body=document.getElementById('ranking');
-      if(!rows.length){body.innerHTML='<tr><td colspan="12" class="empty">Noch keine Spieler eingetragen. Die Rangliste wird vom ORYV-Team gepflegt.</td></tr>';return;}
+      if(!rows.length){body.innerHTML='<tr><td colspan="13" class="empty">Noch keine Spieler eingetragen. Die Rangliste wird vom ORYV-Team gepflegt.</td></tr>';return;}
       body.innerHTML=rows.map((p,i)=>{
         const placeClass=i===0?'gold':i===1?'silver':i===2?'bronze':'';
-        const cells=p.tierInfo.map(item=>{const hoverText=item.status==='retired'?'Retired '+item.tier:item.status==='peak'?'Peak '+item.peak:item.tier;return '<td><span class="tier tier-'+item.tier+'" data-tooltip="'+escapeHtml(hoverText)+'" title="'+escapeHtml(hoverText)+'" aria-label="'+escapeHtml(hoverText)+'">'+item.tier+'</span></td>';}).join('');
+        const cells=p.tierInfo.map(item=>{const tooltipTier=item.status==='peak'?item.peak:item.tier;const hoverText=tooltipTier+'\\n'+tierPoints[tooltipTier]+' Punkte';const shownTier=item.tier==='Unranked'?'  ':item.tier;return '<td><span class="tier tier-'+item.tier+'" data-tooltip="'+escapeHtml(hoverText)+'" title="'+escapeHtml(hoverText)+'" aria-label="'+escapeHtml(hoverText)+'">'+shownTier+'</span></td>';}).join('');
         const head='https://mc-heads.net/avatar/'+encodeURIComponent(String(p.name||''))+'/64';
         return '<tr><td class="place '+placeClass+'">#'+(i+1)+'</td><td class="player-cell"><div class="player"><img class="head" src="'+head+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><span>'+escapeHtml(p.name)+'</span></div></td>'+cells+'<td class="points">'+p.points+'</td><td><span class="title">'+p.title+'</span></td></tr>';
       }).join('');
     }
     const hoverTip=document.createElement('div');
-    hoverTip.style.cssText='position:fixed;display:none;z-index:99999;pointer-events:none;padding:6px 10px;border:1px solid #a855f7;border-radius:7px;background:#171124;color:#f7f1ff;font:800 12px Inter,system-ui,sans-serif;box-shadow:0 6px 24px #0009;white-space:nowrap';
+    hoverTip.style.cssText='position:fixed;display:none;z-index:99999;pointer-events:none;padding:6px 10px;border:1px solid #a855f7;border-radius:7px;background:#171124;color:#f7f1ff;font:800 12px Inter,system-ui,sans-serif;box-shadow:0 6px 24px #0009;white-space:pre-line;text-align:center;line-height:1.5';
     document.body.appendChild(hoverTip);
     const ranking=document.getElementById('ranking');
     ranking.addEventListener('pointerover',event=>{
