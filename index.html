@@ -247,7 +247,11 @@
     function openPlayerProfile(player){
       const infos=modes.map(mode=>({mode,info:getTierInfo(player,mode)}));
       const total=infos.reduce((sum,item)=>sum+tierPoints[item.info.tier],0);
-      const profileHead=document.getElementById('profileHead');\n      profileHead.dataset.fallback='';\n      profileHead.style.visibility='visible';\n      profileHead.onerror=()=>{if(!profileHead.dataset.fallback){profileHead.dataset.fallback='1';profileHead.src='https://mc-heads.net/avatar/'+encodeURIComponent(String(player.name||''))+'/128';}else{profileHead.style.visibility='hidden';}};\n      profileHead.src='https://minotar.net/helm/'+encodeURIComponent(String(player.name||''))+'/128.png';
+      const profileHead=document.getElementById('profileHead');
+      profileHead.dataset.fallback='';
+      profileHead.style.visibility='visible';
+      profileHead.onerror=()=>{if(!profileHead.dataset.fallback){profileHead.dataset.fallback='1';profileHead.src='https://mc-heads.net/avatar/'+encodeURIComponent(String(player.name||''))+'/128';}else{profileHead.style.visibility='hidden';}};
+      profileHead.src='https://minotar.net/helm/'+encodeURIComponent(String(player.name||''))+'/128.png';
       document.getElementById('profileName').textContent=player.name||'Unbekannt';
       document.getElementById('profileTitle').textContent=getTitle(total);
       document.getElementById('profilePoints').textContent=total+' Overall-Punkte';
