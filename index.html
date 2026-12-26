@@ -209,7 +209,7 @@
       const tier=safeTier(player[mode]);
       const status=['standard','retired','peak'].includes(player[mode+'_status'])?player[mode+'_status']:'standard';
       const peak=safeTier(player[mode+'_peak']);
-      const effectiveTier=status==='peak'?peak:tier;
+      const effectiveTier=tier;
       const label=status==='peak'?'Peak '+peak:status==='retired'?'Retired '+tier:tier;
       return {tier,status,peak,effectiveTier,label};
     }
