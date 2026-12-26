@@ -210,14 +210,15 @@
       const status=['standard','retired','peak'].includes(player[mode+'_status'])?player[mode+'_status']:'standard';
       const peak=safeTier(player[mode+'_peak']);
       const effectiveTier=tier;
+      const pointsTier=status==='peak'&&tierPoints[peak]>tierPoints[tier]?peak:tier;
       const label=status==='peak'?'Peak '+peak:status==='retired'?'Retired '+tier:tier;
-      return {tier,status,peak,effectiveTier,label};
+      return {tier,status,peak,effectiveTier,pointsTier,label};
     }
     function render(){
       const filtered=allPlayers.filter(p=>String(p.name||'').toLowerCase().includes(searchTerm));
       const rows=filtered.map(p=>{
         const tierInfo=modes.map(mode=>getTierInfo(p,mode));
-        const points=tierInfo.reduce((sum,item)=>sum+tierPoints[item.tier],0);
+        const points=tierInfo.reduce((sum,item)=>sum+tierPoints[item.pointsTier],0);
         return {...p,tierInfo,points,title:getTitle(points)};
       });
       if(activeMode==='overall'){
@@ -235,16 +236,16 @@
           return '<tr><td class="place '+placeClass+'">#'+p.rank+'</td><td class="player-cell" data-player-name="'+escapeHtml(p.name)+'" title="Profil von '+escapeHtml(p.name)+' öffnen">'+playerCell(p,head)+'</td>'+cells+'<td class="points">'+p.points+'</td><td><span class="title '+titleClass(p.title)+'" data-tooltip="'+escapeHtml(titleTooltip(p.title))+'">'+p.title+'</span></td></tr>';
         }).join(''):'<tr><td colspan="13" class="empty">Keine Spieler gefunden.</td></tr>';
       }else{
-        rows.sort((a,b)=>tierPoints[b.tierInfo[modes.indexOf(activeMode)].effectiveTier]-tierPoints[a.tierInfo[modes.indexOf(activeMode)].effectiveTier]||String(a.name||'').localeCompare(String(b.name||''),'de'));
+        rows.sort((a,b)=>tierPoints[b.tierInfo[modes.indexOf(activeMode)].pointsTier]-tierPoints[a.tierInfo[modes.indexOf(activeMode)].pointsTier]||String(a.name||'').localeCompare(String(b.name||''),'de'));
         let modeRank=0,lastModeScore=null;
-        rows.forEach(p=>{const score=tierPoints[p.tierInfo[modes.indexOf(activeMode)].effectiveTier];if(lastModeScore===null||score!==lastModeScore)modeRank++;p.rank=modeRank;lastModeScore=score;});
+        rows.forEach(p=>{const score=tierPoints[p.tierInfo[modes.indexOf(activeMode)].pointsTier];if(lastModeScore===null||score!==lastModeScore)modeRank++;p.rank=modeRank;lastModeScore=score;});
         document.getElementById('viewTitle').innerHTML=modeHeading(activeMode)+' Tierlist';
         document.getElementById('tableHead').innerHTML='<tr><th>Platz</th><th>Spieler</th><th>'+modeNames[activeMode]+' Tier</th><th>Punkte</th></tr>';
         document.querySelector('table').style.minWidth='620px';
         document.getElementById('count').textContent=rows.length+' Spieler · '+modeNames[activeMode]+'-Punkte';
         document.getElementById('ranking').innerHTML=rows.length?rows.map((p,i)=>{
           const info=getTierInfo(p,activeMode);
-          const score=tierPoints[info.effectiveTier];
+          const score=tierPoints[info.pointsTier];
           const placeClass=p.rank===1?'gold':p.rank===2?'silver':p.rank===3?'bronze':'';
           const head=playerHeadUrl(p.name);
           return '<tr><td class="place '+placeClass+'">#'+p.rank+'</td><td class="player-cell" data-player-name="'+escapeHtml(p.name)+'" title="Profil von '+escapeHtml(p.name)+' öffnen">'+playerCell(p,head)+'</td>'+tierCell(info,true)+'<td class="points">'+score+'</td></tr>';
@@ -300,7 +301,7 @@
     const profileOverlay=document.getElementById('profileOverlay');
     function openPlayerProfile(player){
       const infos=modes.map(mode=>({mode,info:getTierInfo(player,mode)}));
-      const total=infos.reduce((sum,item)=>sum+tierPoints[item.info.tier],0);
+      const total=infos.reduce((sum,item)=>sum+tierPoints[item.info.pointsTier],0);
       const profileHead=document.getElementById('profileHead');
       setPlayerHead(profileHead,player.name);
       profileHead.className='profile-head';
@@ -310,7 +311,7 @@
       titleElement.textContent=playerTitle;
       titleElement.className='profile-title '+titleClass(playerTitle);
       titleElement.dataset.tooltip=titleTooltip(playerTitle);
-      const overallScores=allPlayers.map(p=>({name:p.name,points:modes.reduce((sum,mode)=>sum+tierPoints[getTierInfo(p,mode).tier],0)})).sort((a,b)=>b.points-a.points||String(a.name||'').localeCompare(String(b.name||''),'de'));
+      const overallScores=allPlayers.map(p=>({name:p.name,points:modes.reduce((sum,mode)=>sum+tierPoints[getTierInfo(p,mode).pointsTier],0)})).sort((a,b)=>b.points-a.points||String(a.name||'').localeCompare(String(b.name||''),'de'));
       const playerIndex=overallScores.findIndex(p=>p.name===player.name);
       const profileRank=playerIndex<0?'-':new Set(overallScores.filter(p=>p.points>overallScores[playerIndex].points).map(p=>p.points)).size+1;
       const placementElement=document.getElementById('profilePlacement');
@@ -325,7 +326,7 @@
         const label=info.status==='peak'?'Peak '+hoverTier:info.status==='retired'?'Retired '+info.tier:hoverTier;
         const tip=label+'\n'+tierPoints[hoverTier]+' Punkte';
         const shown=display==='Unranked'?'  ':display;
-        return '<div class="profile-tier"><div class="profile-tier-name">'+modeHeading(mode)+'</div><span class="tier tier-'+display+'" data-tooltip="'+escapeHtml(tip)+'">'+shown+'</span><div class="profile-tier-points">'+tierPoints[info.effectiveTier]+' Punkte</div></div>';
+        return '<div class="profile-tier"><div class="profile-tier-name">'+modeHeading(mode)+'</div><span class="tier tier-'+display+'" data-tooltip="'+escapeHtml(tip)+'">'+shown+'</span><div class="profile-tier-points">'+tierPoints[info.pointsTier]+' Punkte</div></div>';
       }).join('');
       profileOverlay.classList.add('open');
       document.body.style.overflow='hidden';
