@@ -1,9 +1,9 @@
 [
   {
     "name": "VyroTV",
-    "crystal": "LT2",
-    "crystal_status": "retired",
-    "crystal_peak": "Unranked",
+    "crystal": "LT3",
+    "crystal_status": "peak",
+    "crystal_peak": "LT2",
     "sword": "LT2",
     "sword_status": "standard",
     "sword_peak": "Unranked",
