@@ -157,11 +157,11 @@
     .overall-player-cell{transition:background .2s ease}
     .overall-player-layout{transition:transform .2s ease}
     .overall-ranking tbody tr:hover .overall-player-layout{transform:translateX(3px)}
-    .overall-rank-head{width:58px;height:88px;object-fit:contain;object-position:center bottom;align-self:flex-end;border-radius:0;image-rendering:pixelated;transform:none;transform-origin:center bottom}
-    .skin-body{width:36px!important;height:48px!important;object-fit:contain!important;object-position:center bottom;border-radius:0!important;background:transparent!important;image-rendering:pixelated;flex:none}
-    .tier-player .skin-body{width:30px!important;height:42px!important}
+    .overall-rank-head{width:58px;height:62px;object-fit:cover;object-position:top center;align-self:flex-end;border-radius:0;image-rendering:pixelated;transform:none;transform-origin:center bottom}
+    .skin-body{width:36px!important;height:36px!important;object-fit:cover!important;object-position:top center!important;border-radius:0!important;background:transparent!important;image-rendering:pixelated;flex:none}
+    .tier-player .skin-body{width:30px!important;height:30px!important}
     .player{min-height:48px}
-    .profile-head{width:128px;height:150px;object-fit:contain;object-position:center bottom;border-radius:0;border:0;box-shadow:none;background:transparent;image-rendering:pixelated;margin-top:0}
+    .profile-head{width:128px;height:128px;object-fit:cover;object-position:top center;border-radius:0;border:0;box-shadow:none;background:transparent;image-rendering:pixelated;margin-top:0}
     .profile-head.rank-gold{filter:drop-shadow(0 0 10px #ffe08a88)}
     .profile-head.rank-silver{filter:drop-shadow(0 0 10px #cbd5e188)}
     .profile-head.rank-bronze{filter:drop-shadow(0 0 10px #cd9a6a88)}
@@ -169,13 +169,13 @@
     .tier-player:hover{transform:translateX(4px);background:#a855f733;box-shadow:inset 3px 0 #a855f7}
     .overall-player-cell{min-width:340px!important;width:370px;text-align:left!important;white-space:normal!important}
     .overall-player-layout{display:flex;align-items:center;gap:12px;min-width:0}
-    .overall-rank-banner{height:88px;width:160px;min-width:160px;display:flex;align-items:center;gap:9px;padding:0 10px;position:relative;overflow:hidden;background:#202b3a;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+    .overall-rank-banner{height:70px;width:160px;min-width:160px;display:flex;align-items:center;gap:9px;padding:0 10px;position:relative;overflow:hidden;background:#202b3a;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
     .overall-rank-banner.gold{background:linear-gradient(110deg,#f6c43b,#e5a91e)}
     .overall-rank-banner.silver{background:linear-gradient(110deg,#b8c5cc,#778b98)}
     .overall-rank-banner.bronze{background:linear-gradient(110deg,#b96a31,#82451f)}
     .overall-rank-number{width:48px;flex:none;color:#f8fafc;font-size:29px;font-weight:1000;font-style:italic;line-height:1;text-shadow:0 2px 3px #0008}
     .overall-rank-banner.gold .overall-rank-number{color:#fff8df}
-    .overall-rank-head{width:58px;height:88px;object-fit:contain;object-position:center bottom;align-self:flex-end;border-radius:0;image-rendering:pixelated;flex:none}
+    .overall-rank-head{width:58px;height:70px;object-fit:cover;object-position:top center;align-self:flex-end;border-radius:0;image-rendering:pixelated;flex:none}
     .overall-player-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
     .overall-player-name{font-size:17px;font-weight:950;color:#e8edf5;overflow:hidden;text-overflow:ellipsis}
     .overall-player-meta{display:flex;align-items:center;gap:5px;color:#9aa8bb;font-size:12px;white-space:nowrap}
@@ -195,7 +195,7 @@
     .overall-tier-display .tier-HT3{color:#e8a05d;background:#49301f}
     .overall-tier-display .tier-LT3{color:#c18a5c;background:#382719}
     .overall-tier-display .tier-HT4,.overall-tier-display .tier-LT4,.overall-tier-display .tier-HT5,.overall-tier-display .tier-LT5{color:#7b8492;background:#202630;border:1px solid #3b424d}
-    @media(max-width:760px){.overall-player-cell{min-width:300px!important;width:300px}.overall-rank-banner{width:112px;min-width:112px;height:76px;gap:4px;padding:0 7px}.overall-rank-number{width:36px;font-size:24px}.overall-rank-head{width:46px;height:76px}.overall-player-name{font-size:14px}.overall-player-meta{font-size:10px}}
+    @media(max-width:760px){.overall-player-cell{min-width:300px!important;width:300px}.overall-rank-banner{width:112px;min-width:112px;height:62px;gap:4px;padding:0 7px}.overall-rank-number{width:36px;font-size:24px}.overall-rank-head{width:46px;height:62px}.overall-player-name{font-size:14px}.overall-player-meta{font-size:10px}}
     .overall-tier-cell{padding:7px 5px}
     .overall-tier-display{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:42px}
     .overall-tier-orb{width:34px;height:34px;display:flex;align-items:center;justify-content:center;position:relative;border:2px dashed #3c4656;border-radius:50%;background:#151c27;overflow:hidden}
