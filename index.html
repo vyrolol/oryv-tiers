@@ -338,7 +338,7 @@
       const display=item.tier;
       const hoverTier=item.status==='peak'?item.peak:item.tier;
       const hoverLabel=item.status==='peak'?'Peak '+hoverTier:item.status==='retired'?'Retired '+item.tier:hoverTier;
-      const tip=modeNames[mode]+' · '+hoverLabel+'\\n'+tierPoints[hoverTier]+' Punkte';
+      const tip=modeNames[mode]+' · '+hoverLabel+'\n'+tierPoints[hoverTier]+' Punkte';
       const icon=modeIconSources[mode];
       const itemImage=icon?(icon.overlay?'<span class="overall-potion-stack"><img src="'+icon.url+'" alt="" loading="lazy"><img class="overall-potion-overlay" src="'+icon.overlay+'" alt="" loading="lazy"></span>':'<img src="'+icon.url+'" alt="" loading="lazy">'):'';
       const shown=display==='Unranked'?'–':display;
