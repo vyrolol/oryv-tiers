@@ -32,6 +32,7 @@
   },
   {
     "name": "D4VIII",
+    "region": "EU",
     "crystal": "LT5",
     "crystal_status": "standard",
     "crystal_peak": "Unranked",
