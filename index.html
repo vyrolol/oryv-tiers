@@ -140,6 +140,16 @@
     .profile-tier-label.tier-HT2{background:#7d8794;color:#f0f3f7}.profile-tier-label.tier-LT2{background:#343b46;color:#aab3bf}
     .profile-tier-label.tier-HT3{background:#754a2b;color:#f3bd82}.profile-tier-label.tier-LT3{background:#382315;color:#c18a5c}
     .profile-tier-label.tier-HT4,.profile-tier-label.tier-LT4,.profile-tier-label.tier-HT5,.profile-tier-label.tier-LT5{background:#303641;color:#aab1bd}
+    .overall-tier-cell{padding:7px 5px}
+    .overall-tier-display{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:42px}
+    .overall-tier-orb{width:34px;height:34px;display:flex;align-items:center;justify-content:center;position:relative;border:2px dashed #3c4656;border-radius:50%;background:#151c27;overflow:hidden}
+    .overall-tier-orb img{width:22px;height:22px;object-fit:contain;image-rendering:pixelated;opacity:.38}
+    .overall-tier-display.ranked .overall-tier-orb{border-style:solid;border-color:#8b5cf6;background:#211b2c;box-shadow:0 0 10px #8b5cf622}
+    .overall-tier-display.ranked .overall-tier-orb img{opacity:1}
+    .overall-potion-stack{position:relative;width:22px;height:22px;display:inline-block}
+    .overall-potion-stack img{position:absolute;inset:0}
+    .overall-potion-stack .overall-potion-overlay{filter:brightness(0) saturate(100%) invert(12%) sepia(95%) saturate(7496%) hue-rotate(355deg) brightness(104%) contrast(110%)}
+    .overall-tier-display .tier{font-size:10px;padding:3px 6px;min-width:34px}
     @media(max-width:560px){.profile-overlay{padding:10px}.profile-card{padding:38px 15px 20px;max-height:calc(100vh - 20px)}.profile-head{width:94px;height:94px}.profile-tiers{gap:4px;padding:9px 4px}.profile-tier-orb{width:32px;height:32px}.profile-tier-orb img{width:20px;height:20px}.profile-tier-label{font-size:9px;min-width:30px}.profile-placement{margin-top:26px}.profile-position-label{margin-top:24px}}
     @media(max-width:650px){.sitebar{width:calc(100% - 20px);min-height:70px}.brand-mark{width:38px;height:38px}.brand-name{font-size:17px}.brand-sub{font-size:8px}.search-wrap{width:min(220px,52vw)}.search{padding:9px 10px 9px 35px;font-size:13px}.wrap{width:calc(100% - 20px);padding-top:16px}header{padding-top:20px}.tablebox{border-radius:12px}.mode-btn{padding:8px 11px}}
     @media(max-width:390px){.brand-sub{letter-spacing:1.5px}.brand{gap:7px}.brand-mark{width:33px;height:33px}.brand-name{font-size:15px}.search-wrap{width:46vw}}
@@ -279,7 +289,7 @@
         document.getElementById('count').textContent=rows.length+' Spieler · Gesamtpunkte';
         document.getElementById('ranking').innerHTML=rows.length?rows.map((p,i)=>{
           const placeClass=p.rank===1?'gold':p.rank===2?'silver':p.rank===3?'bronze':'';
-          const cells=p.tierInfo.map(item=>tierCell(item,false)).join('');
+          const cells=p.tierInfo.map((item,index)=>overallTierCell(item,modes[index])).join('');
           const head=playerHeadUrl(p.name);
           return '<tr><td class="place '+placeClass+'">#'+p.rank+'</td><td class="player-cell" data-player-name="'+escapeHtml(p.name)+'" title="Profil von '+escapeHtml(p.name)+' öffnen">'+playerCell(p,head)+'</td>'+cells+'<td class="points">'+p.points+'</td><td><span class="title '+titleClass(p.title)+'" data-tooltip="'+escapeHtml(titleTooltip(p.title))+'">'+p.title+'</span></td></tr>';
         }).join(''):'<tr><td colspan="13" class="empty">Keine Spieler gefunden.</td></tr>';
@@ -324,6 +334,17 @@
     function playerCell(player,head){
       return '<div class="player"><img class="head" src="'+head+'" alt="Spielerkopf" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback=\'1\';this.src=\'https://mc-heads.net/avatar/'+encodeURIComponent(String(player.name||''))+'/64\';}else{this.style.visibility=\'hidden\';}"><span>'+escapeHtml(player.name)+'</span></div>';
     }
+    function overallTierCell(item,mode){
+      const display=item.tier;
+      const hoverTier=item.status==='peak'?item.peak:item.tier;
+      const hoverLabel=item.status==='peak'?'Peak '+hoverTier:item.status==='retired'?'Retired '+item.tier:hoverTier;
+      const tip=modeNames[mode]+' · '+hoverLabel+'\\n'+tierPoints[hoverTier]+' Punkte';
+      const icon=modeIconSources[mode];
+      const itemImage=icon?(icon.overlay?'<span class="overall-potion-stack"><img src="'+icon.url+'" alt="" loading="lazy"><img class="overall-potion-overlay" src="'+icon.overlay+'" alt="" loading="lazy"></span>':'<img src="'+icon.url+'" alt="" loading="lazy">'):'';
+      const shown=display==='Unranked'?'–':display;
+      const ranked=display!=='Unranked'?' ranked':'';
+      return '<td class="overall-tier-cell"><div class="overall-tier-display'+ranked+'"><div class="overall-tier-orb" data-tooltip="'+escapeHtml(tip)+'">'+itemImage+'</div><span class="tier tier-'+display+'" data-tooltip="'+escapeHtml(tip)+'">'+shown+'</span></div></td>';
+    }
     function tierCell(item,showEffective){
       const retiredAsUnranked=showEffective&&item.status==='retired';
       const displayTier=retiredAsUnranked?'Unranked':(showEffective?item.effectiveTier:item.tier);
@@ -345,22 +366,6 @@
     }
     ranking.addEventListener('click',handlePlayerClick);
     document.getElementById('tierColumns').addEventListener('click',handlePlayerClick);
-    ranking.addEventListener('pointerover',event=>{
-      const tier=event.target.closest('.tier');
-      if(!tier)return;
-      hoverTip.textContent=tier.dataset.tooltip||tier.textContent.trim();
-      const rect=tier.getBoundingClientRect();
-      hoverTip.style.left=(rect.left+rect.width/2)+'px';
-      hoverTip.style.top=(rect.top-hoverTip.offsetHeight-9)+'px';
-      hoverTip.style.opacity='1';
-      hoverTip.style.transform='translate(-50%,0)';
-    });
-    ranking.addEventListener('pointerout',event=>{
-      if(event.target.closest('.tier')&&!event.relatedTarget?.closest('.tier')){
-        hoverTip.style.opacity='0';
-        hoverTip.style.transform='translate(-50%,12px)';
-      }
-    });
     document.getElementById('modeNav').addEventListener('click',event=>{
       const button=event.target.closest('.mode-btn');
       if(!button)return;
@@ -380,9 +385,8 @@
       const nameLink=document.getElementById('profileNameLink');
       nameLink.href='https://namemc.com/profile/'+encodeURIComponent(String(player.name||''));
       const playerTitle=getTitle(total);
-      const germanTitles={'Unranked':'Nicht gerankt','Rookie':'Anfänger','Combat Novice':'Kampfeinsteiger','Combat Cadet':'Kampfkadett','Combat Specialist':'Kampfspezialist','Combat Ace':'Kampf-Ass','Combat Master':'Kampfmeister','Combat Grandmaster':'Großmeister'};
       const titleElement=document.getElementById('profileTitle');
-      titleElement.textContent=germanTitles[playerTitle]||playerTitle;
+      titleElement.textContent=playerTitle;
       titleElement.className='profile-title '+titleClass(playerTitle);
       titleElement.dataset.tooltip=titleTooltip(playerTitle);
       const overallScores=allPlayers.map(p=>({name:p.name,points:modes.reduce((sum,mode)=>sum+tierPoints[getTierInfo(p,mode).pointsTier],0)})).sort((a,b)=>b.points-a.points||String(a.name||'').localeCompare(String(b.name||''),'de'));
@@ -397,7 +401,7 @@
         const display=info.effectiveTier;
         const hoverTier=info.status==='peak'?info.peak:info.tier;
         const label=info.status==='peak'?'Spitze '+hoverTier:info.status==='retired'?'Ehemalig '+info.tier:hoverTier;
-        const tip=label+'\n'+tierPoints[hoverTier]+' Punkte';
+        const tip=modeNames[mode]+' · '+label+'\n'+tierPoints[hoverTier]+' Punkte';
         const icon=modeIconSources[mode];
         const itemImage=icon?(icon.overlay?'<span class="profile-potion-stack"><img src="'+icon.url+'" alt="" loading="lazy"><img class="profile-potion-overlay" src="'+icon.overlay+'" alt="" loading="lazy"></span>':'<img src="'+icon.url+'" alt="" loading="lazy">'):'';
         const ranked=display!=='Unranked'?' ranked':'';
@@ -425,34 +429,18 @@
     document.getElementById('profileClose').addEventListener('click',closePlayerProfile);
     profileOverlay.addEventListener('click',event=>{if(event.target===profileOverlay)closePlayerProfile();});
     document.addEventListener('keydown',event=>{if(event.key==='Escape')closePlayerProfile();});
-    document.getElementById('profileTiers').addEventListener('pointerover',event=>{
-      const tier=event.target.closest('.tier');
-      if(!tier)return;
-      hoverTip.textContent=tier.dataset.tooltip||tier.textContent.trim();
-      const rect=tier.getBoundingClientRect();
-      hoverTip.style.left=(rect.left+rect.width/2)+'px';
-      hoverTip.style.top=(rect.top-hoverTip.offsetHeight-9)+'px';
-      hoverTip.style.opacity='1';
-      hoverTip.style.transform='translate(-50%,0)';
-    });
-    document.getElementById('profileTiers').addEventListener('pointerout',event=>{
-      if(event.target.closest('.tier')&&!event.relatedTarget?.closest('.tier')){
-        hoverTip.style.opacity='0';
-        hoverTip.style.transform='translate(-50%,12px)';
-      }
-    });
     document.addEventListener('pointerover',event=>{
-      const title=event.target.closest('.title[data-tooltip],.profile-title[data-tooltip]');
-      if(!title)return;
-      hoverTip.textContent=title.dataset.tooltip;
-      const rect=title.getBoundingClientRect();
+      const target=event.target.closest('[data-tooltip]');
+      if(!target)return;
+      hoverTip.textContent=target.dataset.tooltip;
+      const rect=target.getBoundingClientRect();
       hoverTip.style.left=(rect.left+rect.width/2)+'px';
       hoverTip.style.top=(rect.top-hoverTip.offsetHeight-9)+'px';
       hoverTip.style.opacity='1';
       hoverTip.style.transform='translate(-50%,0)';
     });
     document.addEventListener('pointerout',event=>{
-      if(event.target.closest('.title[data-tooltip],.profile-title[data-tooltip]')&&!event.relatedTarget?.closest('.title[data-tooltip],.profile-title[data-tooltip]')){
+      if(event.target.closest('[data-tooltip]')&&!event.relatedTarget?.closest('[data-tooltip]')){
         hoverTip.style.opacity='0';
         hoverTip.style.transform='translate(-50%,12px)';
       }
