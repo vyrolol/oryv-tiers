@@ -140,6 +140,46 @@
     .profile-tier-label.tier-HT2{background:#7d8794;color:#f0f3f7}.profile-tier-label.tier-LT2{background:#343b46;color:#aab3bf}
     .profile-tier-label.tier-HT3{background:#754a2b;color:#f3bd82}.profile-tier-label.tier-LT3{background:#382315;color:#c18a5c}
     .profile-tier-label.tier-HT4,.profile-tier-label.tier-LT4,.profile-tier-label.tier-HT5,.profile-tier-label.tier-LT5{background:#202630;color:#7b8492}
+    /* Overall-Rangliste im kompakten Player-Card-Stil */
+    .tablebox:has(.overall-ranking){background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+    table.overall-ranking{width:100%;min-width:1080px;border-collapse:separate;border-spacing:0 9px;table-layout:auto}
+    .overall-ranking thead th{background:transparent;border:0;padding:7px 9px 10px;color:#667184;font-size:11px;letter-spacing:.7px}
+    .overall-ranking thead th:first-child{text-align:left;padding-left:14px}
+    .overall-ranking thead th:last-child{text-align:center}
+    .overall-ranking tbody tr{background:#151d29;box-shadow:0 4px 14px #0002}
+    .overall-ranking tbody tr:hover{background:#1a2432}
+    .overall-ranking tbody td{border:0;border-top:1px solid #ffffff08;border-bottom:1px solid #ffffff08;padding:8px 5px}
+    .overall-ranking tbody td:first-child{border-left:1px solid #ffffff0b;border-radius:11px 0 0 11px;padding:7px 12px 7px 0}
+    .overall-ranking tbody td:last-child{border-right:1px solid #ffffff0b;border-radius:0 11px 11px 0}
+    .overall-player-cell{min-width:340px!important;width:370px;text-align:left!important;white-space:normal!important}
+    .overall-player-layout{display:flex;align-items:center;gap:12px;min-width:0}
+    .overall-rank-banner{height:56px;width:160px;min-width:160px;display:flex;align-items:center;gap:9px;padding:0 10px;position:relative;overflow:hidden;background:#202b3a;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+    .overall-rank-banner.gold{background:linear-gradient(110deg,#f6c43b,#e5a91e)}
+    .overall-rank-banner.silver{background:linear-gradient(110deg,#b8c5cc,#778b98)}
+    .overall-rank-banner.bronze{background:linear-gradient(110deg,#b96a31,#82451f)}
+    .overall-rank-number{width:48px;flex:none;color:#f8fafc;font-size:29px;font-weight:1000;font-style:italic;line-height:1;text-shadow:0 2px 3px #0008}
+    .overall-rank-banner.gold .overall-rank-number{color:#fff8df}
+    .overall-rank-head{width:58px;height:58px;object-fit:cover;align-self:flex-end;border-radius:5px 5px 0 0;image-rendering:pixelated}
+    .overall-player-copy{min-width:0;display:flex;flex-direction:column;gap:2px}
+    .overall-player-name{font-size:17px;font-weight:950;color:#e8edf5;overflow:hidden;text-overflow:ellipsis}
+    .overall-player-meta{display:flex;align-items:center;gap:5px;color:#9aa8bb;font-size:12px;white-space:nowrap}
+    .overall-title-gem{font-size:17px;line-height:1;color:#f4c84a;text-shadow:0 1px 5px #f4c84a55}
+    .overall-title-gem.ace{color:#e65a9c}.overall-title-gem.specialist{color:#a855f7}.overall-title-gem.novice{color:#d8b4fe}
+    .overall-title-name{font-weight:750;color:#c1cad8}
+    .overall-total-points{color:#68778b}
+    .overall-tier-cell{padding:7px 3px!important;min-width:57px}
+    .overall-tier-display{gap:3px;min-width:0}
+    .overall-tier-orb{width:34px;height:34px;border-color:#263244;background:#101722}
+    .overall-tier-display.ranked .overall-tier-orb{border-color:#344254;background:#101722;box-shadow:none}
+    .overall-tier-display .tier{font-size:11px;padding:3px 5px;min-width:33px;border-radius:6px}
+    .overall-tier-display .tier-HT1{color:#f5c34b;background:#3a301b}
+    .overall-tier-display .tier-LT1{color:#e4b83e;background:#2c271c}
+    .overall-tier-display .tier-HT2{color:#d7e0e8;background:#343e4a}
+    .overall-tier-display .tier-LT2{color:#9aa7b6;background:#252d39}
+    .overall-tier-display .tier-HT3{color:#e8a05d;background:#49301f}
+    .overall-tier-display .tier-LT3{color:#c18a5c;background:#382719}
+    .overall-tier-display .tier-HT4,.overall-tier-display .tier-LT4,.overall-tier-display .tier-HT5,.overall-tier-display .tier-LT5{color:#7b8492;background:#202630;border:1px solid #3b424d}
+    @media(max-width:760px){.overall-player-cell{min-width:300px!important;width:300px}.overall-rank-banner{width:112px;min-width:112px;height:50px;gap:4px;padding:0 7px}.overall-rank-number{width:36px;font-size:24px}.overall-rank-head{width:46px;height:48px}.overall-player-name{font-size:14px}.overall-player-meta{font-size:10px}}
     .overall-tier-cell{padding:7px 5px}
     .overall-tier-display{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:42px}
     .overall-tier-orb{width:34px;height:34px;display:flex;align-items:center;justify-content:center;position:relative;border:2px dashed #3c4656;border-radius:50%;background:#151c27;overflow:hidden}
@@ -284,14 +324,17 @@
         let overallRank=0,lastOverallPoints=null;
         rows.forEach(p=>{if(lastOverallPoints===null||p.points!==lastOverallPoints)overallRank++;p.rank=overallRank;lastOverallPoints=p.points;});
         document.getElementById('viewTitle').innerHTML='<span class="mode-heading"><span class="overall-icon" aria-hidden="true">🏆</span>Overall</span> Tierlist';
-        document.getElementById('tableHead').innerHTML='<tr><th>Platz</th><th>Spieler</th>'+modes.map(mode=>'<th>'+modeHeading(mode)+'</th>').join('')+'<th>Punkte</th><th>Overall Title</th></tr>';
-        document.querySelector('table').style.minWidth='1180px';
+        document.querySelector('table').classList.add('overall-ranking');
+        document.getElementById('tableHead').innerHTML='<tr><th colspan="2"># &nbsp;&nbsp;&nbsp; PLAYER</th><th colspan="9">TIERS</th></tr>';
+        document.querySelector('table').style.minWidth='1080px';
         document.getElementById('count').textContent=rows.length+' Spieler · Gesamtpunkte';
         document.getElementById('ranking').innerHTML=rows.length?rows.map((p,i)=>{
           const placeClass=p.rank===1?'gold':p.rank===2?'silver':p.rank===3?'bronze':'';
           const cells=p.tierInfo.map((item,index)=>overallTierCell(item,modes[index])).join('');
           const head=playerHeadUrl(p.name);
-          return '<tr><td class="place '+placeClass+'">#'+p.rank+'</td><td class="player-cell" data-player-name="'+escapeHtml(p.name)+'" title="Profil von '+escapeHtml(p.name)+' öffnen">'+playerCell(p,head)+'</td>'+cells+'<td class="points">'+p.points+'</td><td><span class="title '+titleClass(p.title)+'" data-tooltip="'+escapeHtml(titleTooltip(p.title))+'">'+p.title+'</span></td></tr>';
+          const titleGemClass=p.title==='Combat Ace'?'ace':p.title==='Combat Specialist'?'specialist':p.title==='Combat Novice'?'novice':'';
+          const playerSummary='<div class="overall-player-layout"><div class="overall-rank-banner '+placeClass+'"><span class="overall-rank-number">'+p.rank+'.</span><img class="overall-rank-head" src="'+head+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"></div><div class="overall-player-copy"><span class="overall-player-name">'+escapeHtml(p.name)+'</span><span class="overall-player-meta"><span class="overall-title-gem '+titleGemClass+'">◈</span><span class="overall-title-name">'+escapeHtml(p.title)+'</span><span class="overall-total-points">('+p.points+' points)</span></span></div></div>';
+          return '<tr><td class="overall-player-cell player-cell" colspan="2" data-player-name="'+escapeHtml(p.name)+'" title="Profil von '+escapeHtml(p.name)+' öffnen">'+playerSummary+'</td>'+cells+'</tr>';
         }).join(''):'<tr><td colspan="13" class="empty">Keine Spieler gefunden.</td></tr>';
       }else{
         document.querySelector('table').style.display='none';
