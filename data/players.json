@@ -1,6 +1,7 @@
 [
   {
     "name": "VyroTV",
+    "region": "EU",
     "crystal": "LT3",
     "crystal_status": "peak",
     "crystal_peak": "LT2",
