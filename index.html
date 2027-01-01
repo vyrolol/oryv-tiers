@@ -107,31 +107,40 @@
     .search-wrap{position:relative}
     .search-error{position:absolute;right:0;top:calc(100% + 9px);z-index:30;background:#3b101b;border:1px solid #ef4444;color:#fecaca;border-radius:9px;padding:8px 12px;font-size:12px;font-weight:800;white-space:nowrap;box-shadow:0 8px 24px #0008;opacity:0;transform:translateY(-5px);pointer-events:none;transition:opacity .18s,transform .18s}
     .search-error.show{opacity:1;transform:translateY(0)}
-    .profile-overlay{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:24px;background:#05030bcc;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
+    .profile-overlay{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:16px;background:#05030bcc;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
     .profile-overlay.open{display:flex;animation:overlayIn .2s ease both}
     @keyframes overlayIn{from{opacity:0}to{opacity:1}}
-    .profile-card{position:relative;width:min(100%,1100px);aspect-ratio:16/9;min-height:440px;max-height:calc(100vh - 48px);overflow:hidden;border:1px solid #8b5cf688;border-radius:22px;background:radial-gradient(ellipse at 50% 5%,#642c91aa,transparent 48%),linear-gradient(145deg,#191126,#0b0912 72%);box-shadow:0 30px 100px #000b;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(20px,4vw,48px)}
-    .profile-card:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#c084fc0b 50%,transparent 80%);pointer-events:none}
-    .profile-close{position:absolute;right:18px;top:16px;width:38px;height:38px;border:1px solid #ffffff25;border-radius:10px;background:#ffffff0c;color:#fff;font-size:22px;cursor:pointer;z-index:2}
-    .profile-close:hover{background:#a855f733;border-color:#c084fc}
-    .profile-kicker{font-size:10px;letter-spacing:4px;color:#c4a4df;font-weight:900;z-index:1}
-    .profile-head{width:clamp(74px,10vw,112px);height:clamp(74px,10vw,112px);image-rendering:pixelated;border-radius:15px;border:2px solid #66636f;box-shadow:0 0 22px #66636f55;margin-top:12px;background:#ffffff10;z-index:1;transition:border-color .18s,box-shadow .18s}
-    .profile-head.rank-gold{border-color:#ffe08a;box-shadow:0 0 30px #ffe08a88}
-    .profile-head.rank-silver{border-color:#cbd5e1;box-shadow:0 0 30px #cbd5e188}
-    .profile-head.rank-bronze{border-color:#cd9a6a;box-shadow:0 0 30px #cd9a6a88}
-    .profile-name{font-size:clamp(23px,3vw,38px);font-weight:1000;letter-spacing:.5px;margin:9px 0 0;z-index:1}
-    .profile-title{margin-top:12px;padding:8px 18px;border:1px solid #c084fc88;border-radius:999px;background:linear-gradient(100deg,#7e22ce55,#ec489944);color:#f0d7ff;font-size:clamp(12px,1.5vw,16px);font-weight:950;box-shadow:0 0 24px #a855f722;z-index:1}
-    .profile-placement{margin-top:12px;color:#66636f;font-size:clamp(23px,3vw,34px);line-height:1.15;font-weight:1000;letter-spacing:.3px;text-shadow:0 0 18px #66636f55;z-index:1}
-    .profile-placement.rank-gold{color:#ffe08a;text-shadow:0 0 24px #ffe08a66}
-    .profile-placement.rank-silver{color:#cbd5e1;text-shadow:0 0 24px #cbd5e166}
-    .profile-placement.rank-bronze{color:#cd9a6a;text-shadow:0 0 24px #cd9a6a66}
-    .profile-points{margin-top:9px;color:#f0abfc;font-size:clamp(19px,2.4vw,27px);font-weight:950;letter-spacing:.2px;text-shadow:0 0 20px #a855f744;z-index:1}
-    .profile-tiers{width:100%;margin-top:auto;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;z-index:1}
-    .profile-tier{min-width:0;text-align:center;padding:10px 4px 9px;border:1px solid #ffffff18;background:#ffffff08;border-radius:11px}
-    .profile-tier-name{font-size:10px;color:#bba8cf;font-weight:900;letter-spacing:.5px;margin-bottom:8px}
-    .profile-tier .tier{min-width:0;width:100%;padding:7px 2px;font-size:clamp(9px,1vw,12px)}
-    .profile-tier-points{font-size:10px;color:#c4b5d0;margin-top:7px;font-weight:800}
-    @media(max-width:760px){.profile-overlay{padding:12px}.profile-card{aspect-ratio:auto;min-height:0;max-height:calc(100vh - 24px);padding:30px 14px 18px}.profile-tiers{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px}.profile-tier{padding:8px 5px}}
+    .profile-card{position:relative;width:min(100%,520px);max-height:calc(100vh - 32px);overflow-y:auto;border:1px solid #ffffff12;border-radius:18px;background:linear-gradient(145deg,#151a24,#10151e 75%);box-shadow:0 30px 100px #000b;display:flex;flex-direction:column;align-items:center;padding:42px 38px 28px}
+    .profile-card:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 20%,#c084fc08 50%,transparent 80%);pointer-events:none}
+    .profile-close{position:absolute;right:16px;top:14px;width:42px;height:42px;border:1px solid #ffffff08;border-radius:50%;background:#202b3a;color:#cbd5e1;font-size:25px;cursor:pointer;z-index:2}
+    .profile-close:hover{background:#303d50;border-color:#8b5cf688}
+    .profile-head{width:108px;height:108px;image-rendering:pixelated;border-radius:50%;border:2px solid #263448;box-shadow:0 0 24px #26344866;margin-top:8px;background:#202b3a;z-index:1}
+    .profile-head.rank-gold{border-color:#ffe08a;box-shadow:0 0 24px #ffe08a55}
+    .profile-head.rank-silver{border-color:#cbd5e1;box-shadow:0 0 24px #cbd5e155}
+    .profile-head.rank-bronze{border-color:#cd9a6a;box-shadow:0 0 24px #cd9a6a55}
+    .profile-name{font-size:29px;font-weight:1000;letter-spacing:.2px;margin:8px 0 0;z-index:1}
+    .profile-name-link{margin-top:14px;padding:7px 13px;border-radius:999px;background:#202b3a;color:#aebbd0;text-decoration:none;font-size:12px;font-weight:700;z-index:1}
+    .profile-name-link:hover{color:#fff;background:#2b394c}
+    .profile-title{margin-top:12px;padding:7px 16px;border:1px solid #8791a055;border-radius:999px;background:#273244;color:#c8b7ff;font-size:14px;font-weight:900;z-index:1}
+    .profile-placement{display:flex;align-items:center;gap:8px;width:100%;margin-top:34px;padding:9px 12px;border:1px solid #354052;border-radius:11px;background:#1a2330;color:#e8edf5;font-size:16px;line-height:1.2;font-weight:900;z-index:1}
+    .profile-position-label{width:100%;margin-top:30px;color:#aab6c7;font-size:14px;font-weight:800;letter-spacing:.5px;z-index:1}
+    .profile-rank-number{font-size:30px;font-weight:1000;font-style:italic;letter-spacing:-1px;color:#f5f7fb}
+    .profile-rank-trophy{font-size:19px;margin-left:auto}
+    .profile-rank-overall{font-size:17px;color:#f5f7fb}
+    .profile-rank-points{font-size:14px;color:#aab6c7;font-weight:600}
+    .profile-tiers-label{width:100%;margin:26px 0 10px;color:#aab6c7;font-size:14px;font-weight:800;letter-spacing:.5px;z-index:1}
+    .profile-tiers{width:100%;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px;padding:10px 8px 9px;border:1px solid #354052;border-radius:11px;background:#171e29;z-index:1}
+    .profile-tier{min-width:0;display:flex;flex-direction:column;align-items:center;gap:5px}
+    .profile-tier-orb{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:2px dashed #3c4656;border-radius:50%;background:#151c27;overflow:hidden}
+    .profile-tier-orb img{width:24px;height:24px;object-fit:contain;image-rendering:pixelated;opacity:.38}
+    .profile-tier.ranked .profile-tier-orb{border-style:solid;border-color:#8b5cf6;background:#211b2c;box-shadow:0 0 10px #8b5cf622}
+    .profile-tier.ranked .profile-tier-orb img{opacity:1}
+    .profile-tier-label{min-width:34px;padding:3px 4px;border-radius:999px;background:#263142;color:#aeb8c7;font-size:10px;font-weight:950;line-height:1.2;text-align:center}
+    .profile-tier-label.tier-HT1{background:#a87916;color:#ffe7a0}.profile-tier-label.tier-LT1{background:#49350e;color:#c49a36}
+    .profile-tier-label.tier-HT2{background:#7d8794;color:#f0f3f7}.profile-tier-label.tier-LT2{background:#343b46;color:#aab3bf}
+    .profile-tier-label.tier-HT3{background:#754a2b;color:#f3bd82}.profile-tier-label.tier-LT3{background:#382315;color:#c18a5c}
+    .profile-tier-label.tier-HT4,.profile-tier-label.tier-LT4,.profile-tier-label.tier-HT5,.profile-tier-label.tier-LT5{background:#303641;color:#aab1bd}
+    @media(max-width:560px){.profile-overlay{padding:10px}.profile-card{padding:38px 15px 20px;max-height:calc(100vh - 20px)}.profile-head{width:94px;height:94px}.profile-tiers{gap:4px;padding:9px 4px}.profile-tier-orb{width:32px;height:32px}.profile-tier-orb img{width:20px;height:20px}.profile-tier-label{font-size:9px;min-width:30px}.profile-placement{margin-top:26px}.profile-position-label{margin-top:24px}}
     @media(max-width:650px){.sitebar{width:calc(100% - 20px);min-height:70px}.brand-mark{width:38px;height:38px}.brand-name{font-size:17px}.brand-sub{font-size:8px}.search-wrap{width:min(220px,52vw)}.search{padding:9px 10px 9px 35px;font-size:13px}.wrap{width:calc(100% - 20px);padding-top:16px}header{padding-top:20px}.tablebox{border-radius:12px}.mode-btn{padding:8px 11px}}
     @media(max-width:390px){.brand-sub{letter-spacing:1.5px}.brand{gap:7px}.brand-mark{width:33px;height:33px}.brand-name{font-size:15px}.search-wrap{width:46vw}}
   </style>
@@ -188,12 +197,13 @@
   <div class="profile-overlay" id="profileOverlay" role="dialog" aria-modal="true" aria-label="Spielerprofil">
     <section class="profile-card">
       <button class="profile-close" id="profileClose" type="button" aria-label="Profil schließen">×</button>
-      <div class="profile-kicker">ORYV CPVP PLAYER PROFILE</div>
       <img class="profile-head" id="profileHead" src="" alt="Spielerkopf">
       <div class="profile-name" id="profileName"></div>
       <div class="profile-title" id="profileTitle"></div>
+      <a class="profile-name-link" id="profileNameLink" href="#" target="_blank" rel="noopener noreferrer">NameMC ↗</a>
+      <div class="profile-position-label">POSITION</div>
       <div class="profile-placement" id="profilePlacement"></div>
-      <div class="profile-points" id="profilePoints"></div>
+      <div class="profile-tiers-label">TIERS</div>
       <div class="profile-tiers" id="profileTiers"></div>
     </section>
   </div>
@@ -367,27 +377,32 @@
       setPlayerHead(profileHead,player.name);
       profileHead.className='profile-head';
       document.getElementById('profileName').textContent=player.name||'Unbekannt';
+      const nameLink=document.getElementById('profileNameLink');
+      nameLink.href='https://namemc.com/profile/'+encodeURIComponent(String(player.name||''));
       const playerTitle=getTitle(total);
+      const germanTitles={'Unranked':'Nicht gerankt','Rookie':'Anfänger','Combat Novice':'Kampfeinsteiger','Combat Cadet':'Kampfkadett','Combat Specialist':'Kampfspezialist','Combat Ace':'Kampf-Ass','Combat Master':'Kampfmeister','Combat Grandmaster':'Großmeister'};
       const titleElement=document.getElementById('profileTitle');
-      titleElement.textContent=playerTitle;
+      titleElement.textContent=germanTitles[playerTitle]||playerTitle;
       titleElement.className='profile-title '+titleClass(playerTitle);
       titleElement.dataset.tooltip=titleTooltip(playerTitle);
       const overallScores=allPlayers.map(p=>({name:p.name,points:modes.reduce((sum,mode)=>sum+tierPoints[getTierInfo(p,mode).pointsTier],0)})).sort((a,b)=>b.points-a.points||String(a.name||'').localeCompare(String(b.name||''),'de'));
       const playerIndex=overallScores.findIndex(p=>p.name===player.name);
       const profileRank=playerIndex<0?'-':new Set(overallScores.filter(p=>p.points>overallScores[playerIndex].points).map(p=>p.points)).size+1;
       const placementElement=document.getElementById('profilePlacement');
-      placementElement.textContent='Platzierung: #'+profileRank;
       const podiumClass=profileRank===1?'rank-gold':profileRank===2?'rank-silver':profileRank===3?'rank-bronze':'';
       placementElement.className='profile-placement '+podiumClass;
+      placementElement.innerHTML='<span class="profile-rank-number">#'+profileRank+'</span><span class="profile-rank-trophy">🏆</span><span class="profile-rank-overall">OVERALL</span><span class="profile-rank-points">('+total+' Punkte)</span>';
       profileHead.classList.add(...(podiumClass?[podiumClass]:[]));
-      document.getElementById('profilePoints').textContent=total+' Overall-Punkte';
       document.getElementById('profileTiers').innerHTML=infos.map(({mode,info})=>{
         const display=info.effectiveTier;
         const hoverTier=info.status==='peak'?info.peak:info.tier;
-        const label=info.status==='peak'?'Peak '+hoverTier:info.status==='retired'?'Retired '+info.tier:hoverTier;
+        const label=info.status==='peak'?'Spitze '+hoverTier:info.status==='retired'?'Ehemalig '+info.tier:hoverTier;
         const tip=label+'\n'+tierPoints[hoverTier]+' Punkte';
-        const shown=display==='Unranked'?'  ':display;
-        return '<div class="profile-tier"><div class="profile-tier-name">'+modeHeading(mode)+'</div><span class="tier tier-'+display+'" data-tooltip="'+escapeHtml(tip)+'">'+shown+'</span><div class="profile-tier-points">'+tierPoints[info.pointsTier]+' Punkte</div></div>';
+        const icon=modeIconSources[mode];
+        const itemImage=icon?'<img src="'+icon.url+'" alt="" loading="lazy">':'';
+        const ranked=display!=='Unranked'?' ranked':'';
+        const shown=display==='Unranked'?'–':display;
+        return '<div class="profile-tier'+ranked+'" title="'+escapeHtml(modeNames[mode]+' · '+label)+'"><div class="profile-tier-orb" data-tooltip="'+escapeHtml(tip)+'">'+itemImage+'</div><div class="profile-tier-label tier-'+display+'">'+shown+'</div></div>';
       }).join('');
       profileOverlay.classList.add('open');
       document.body.style.overflow='hidden';
