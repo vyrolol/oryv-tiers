@@ -242,13 +242,13 @@
     /* Im Profil steht die Region wie im Referenzbild direkt unter dem Titel */
     .profile-region{display:block;width:100%;margin-top:7px;padding:0;border:0;border-radius:0;background:transparent;font-size:13px;font-weight:600;letter-spacing:0;color:#77869a;text-align:center}
     .profile-region.region-NA,.profile-region.region-EU,.profile-region.region-SE{padding:0!important;border:0!important;background:transparent!important;color:#77869a!important}
-    .profile-tiers{grid-template-columns:repeat(9,minmax(34px,40px));justify-content:space-between}
+    .profile-tiers{grid-template-columns:repeat(9,40px);justify-content:center;column-gap:2px}
     .profile-tier{width:40px}
     .profile-tier-orb{width:34px;height:34px}
     .profile-tier-orb img{width:22px;height:22px}
     .profile-tier-label{min-width:34px}
     @media(max-width:560px){
-      .profile-tiers{grid-template-columns:repeat(9,minmax(32px,36px))}
+      .profile-tiers{grid-template-columns:repeat(9,36px);column-gap:0}
       .profile-tier{width:36px}
       .profile-tier-orb{width:32px;height:32px}
     }
