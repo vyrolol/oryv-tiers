@@ -67,6 +67,9 @@
     .tier-trophy{display:inline-block;margin-left:3px;font-size:16px;line-height:1;flex:none;vertical-align:middle}
     .tier-trophy-2{filter:grayscale(1) brightness(1.35)}
     .tier-trophy-3{filter:sepia(.85) saturate(1.8) hue-rotate(335deg)}
+    .tier-trophy{display:inline-block;margin-left:5px;font-size:16px;line-height:1;vertical-align:middle}
+    .tier-trophy-2{filter:grayscale(1) brightness(1.35)}
+    .tier-trophy-3{filter:sepia(.85) saturate(1.8) hue-rotate(335deg)}
     .tier-column-empty{padding:18px 8px;text-align:center;color:#71677e;font-size:11px}
     .tier{display:inline-flex;align-items:center;justify-content:center;min-width:48px;padding:5px 7px;border-radius:7px;border:1px solid;font-weight:950;font-size:12px}
     .tier-HT1{color:#F7D76A;background:#F7D76A1a;border-color:#F7D76A88}
@@ -285,11 +288,11 @@
             const tierB=getTierInfo(b,activeMode).tier;
             return tierPoints[tierPointsKey(tierB)]-tierPoints[tierPointsKey(tierA)]||String(a.name||'').localeCompare(String(b.name||''),'de');
           });
-          const playersHtml=groupPlayers.length?groupPlayers.map(p=>{
-            const trophy=group.className==='tier-column-1'?'<span class="tier-trophy tier-trophy-1" title="Goldtrophäe" aria-label="Goldtrophäe">🏆</span>':group.className==='tier-column-2'?'<span class="tier-trophy tier-trophy-2" title="Silbertrophäe" aria-label="Silbertrophäe">🏆</span>':group.className==='tier-column-3'?'<span class="tier-trophy tier-trophy-3" title="Bronzetrophäe" aria-label="Bronzetrophäe">🏆</span>':'';
-            return '<button type="button" class="tier-player player-cell" data-player-name="'+escapeHtml(p.name)+'" title="Profil von '+escapeHtml(p.name)+' öffnen">'+playerCell(p,playerHeadUrl(p.name))+trophy+'</button>';
-          }).join(''):'<div class="tier-column-empty">Noch keine Spieler</div>';
-          return '<section class="tier-column '+group.className+'"><div class="tier-column-heading">'+group.label+'</div><div class="tier-column-list">'+playersHtml+'</div></section>';
+          const playersHtml=groupPlayers.length?groupPlayers.map(p=>
+            '<button type="button" class="tier-player player-cell" data-player-name="'+escapeHtml(p.name)+'" title="Profil von '+escapeHtml(p.name)+' öffnen">'+playerCell(p,playerHeadUrl(p.name))+'</button>'
+          ).join(''):'<div class="tier-column-empty">Noch keine Spieler</div>';
+          const trophy=group.className==='tier-column-1'?'<span class="tier-trophy tier-trophy-1" title="Goldtrophäe" aria-label="Goldtrophäe">🏆</span>':group.className==='tier-column-2'?'<span class="tier-trophy tier-trophy-2" title="Silbertrophäe" aria-label="Silbertrophäe">🏆</span>':group.className==='tier-column-3'?'<span class="tier-trophy tier-trophy-3" title="Bronzetrophäe" aria-label="Bronzetrophäe">🏆</span>':'';
+          return '<section class="tier-column '+group.className+'"><div class="tier-column-heading">'+group.label+' '+trophy+'</div><div class="tier-column-list">'+playersHtml+'</div></section>';
         }).join('');
       }
       document.querySelectorAll('.mode-btn').forEach(button=>button.classList.toggle('active',button.dataset.mode===activeMode));
