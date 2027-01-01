@@ -409,7 +409,9 @@
       const itemImage=icon?(icon.overlay?'<span class="overall-potion-stack"><img src="'+icon.url+'" alt="" loading="lazy"><img class="overall-potion-overlay" src="'+icon.overlay+'" alt="" loading="lazy"></span>':'<img src="'+icon.url+'" alt="" loading="lazy">'):'';
       const shown=display==='Unranked'?'–':display;
       const ranked=display!=='Unranked'?' ranked':'';
-      return '<td class="overall-tier-cell"><div class="overall-tier-display'+ranked+'"><div class="overall-tier-orb" data-tooltip="'+escapeHtml(tip)+'">'+itemImage+'</div><span class="tier tier-'+display+'" data-tooltip="'+escapeHtml(tip)+'">'+shown+'</span></div></td>';
+      const orbBorder=({HT1:'#F7D76A',LT1:'#B8860B',HT2:'#C0C7D1',LT2:'#7D8794',HT3:'#CD9A6A',LT3:'#8C5A35',HT4:'#555B66',LT4:'#555B66',HT5:'#555B66',LT5:'#555B66'})[display]||'#263244';
+      const orbStyle=display==='Unranked'?'':' style="border-color:'+orbBorder+';box-shadow:0 0 10px '+orbBorder+'55"';
+      return '<td class="overall-tier-cell"><div class="overall-tier-display'+ranked+'"><div class="overall-tier-orb"'+orbStyle+' data-tooltip="'+escapeHtml(tip)+'">'+itemImage+'</div><span class="tier tier-'+display+'" data-tooltip="'+escapeHtml(tip)+'">'+shown+'</span></div></td>';
     }
     function tierCell(item,showEffective){
       const retiredAsUnranked=showEffective&&item.status==='retired';
