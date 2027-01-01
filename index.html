@@ -151,6 +151,22 @@
     .overall-ranking tbody td{border:0;border-top:1px solid #ffffff08;border-bottom:1px solid #ffffff08;padding:8px 5px}
     .overall-ranking tbody td:first-child{border-left:1px solid #ffffff0b;border-radius:11px 0 0 11px;padding:7px 12px 7px 0}
     .overall-ranking tbody td:last-child{border-right:1px solid #ffffff0b;border-radius:0 11px 11px 0}
+    /* Hover-Animation und vollständige Minecraft-Skins */
+    .overall-ranking tbody tr{transition:transform .2s ease,background .2s ease,box-shadow .2s ease}
+    .overall-ranking tbody tr:hover{transform:translateY(-3px) scale(1.002);background:#202c3b;box-shadow:0 9px 24px #0005,0 0 0 1px #8b5cf644}
+    .overall-player-cell{transition:background .2s ease}
+    .overall-player-layout{transition:transform .2s ease}
+    .overall-ranking tbody tr:hover .overall-player-layout{transform:translateX(3px)}
+    .overall-rank-head{width:58px;height:58px;object-fit:contain;object-position:center bottom;align-self:flex-end;border-radius:0;image-rendering:pixelated;transform:scale(1.3);transform-origin:center bottom}
+    .skin-body{width:36px!important;height:48px!important;object-fit:contain!important;object-position:center bottom;border-radius:0!important;background:transparent!important;image-rendering:pixelated;flex:none}
+    .tier-player .skin-body{width:30px!important;height:42px!important}
+    .player{min-height:48px}
+    .profile-head{width:128px;height:150px;object-fit:contain;object-position:center bottom;border-radius:0;border:0;box-shadow:none;background:transparent;image-rendering:pixelated;margin-top:0}
+    .profile-head.rank-gold{filter:drop-shadow(0 0 10px #ffe08a88)}
+    .profile-head.rank-silver{filter:drop-shadow(0 0 10px #cbd5e188)}
+    .profile-head.rank-bronze{filter:drop-shadow(0 0 10px #cd9a6a88)}
+    .tier-player{transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+    .tier-player:hover{transform:translateX(4px);background:#a855f733;box-shadow:inset 3px 0 #a855f7}
     .overall-player-cell{min-width:340px!important;width:370px;text-align:left!important;white-space:normal!important}
     .overall-player-layout{display:flex;align-items:center;gap:12px;min-width:0}
     .overall-rank-banner{height:56px;width:160px;min-width:160px;display:flex;align-items:center;gap:9px;padding:0 10px;position:relative;overflow:hidden;background:#202b3a;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
@@ -247,7 +263,7 @@
   <div class="profile-overlay" id="profileOverlay" role="dialog" aria-modal="true" aria-label="Spielerprofil">
     <section class="profile-card">
       <button class="profile-close" id="profileClose" type="button" aria-label="Profil schließen">×</button>
-      <img class="profile-head" id="profileHead" src="" alt="Spielerkopf">
+      <img class="profile-head" id="profileHead" src="" alt="Minecraft-Skin">
       <div class="profile-name" id="profileName"></div>
       <div class="profile-title" id="profileTitle"></div>
       <a class="profile-name-link" id="profileNameLink" href="#" target="_blank" rel="noopener noreferrer">NameMC ↗</a>
@@ -290,14 +306,14 @@
         'Combat Grandmaster':'Mehr als 400+ Punkte erhalten'
       })[title]||'';
     }
-    function playerHeadUrl(name){return 'https://minotar.net/helm/'+encodeURIComponent(String(name||''))+'/128.png';}
+    function playerBodyUrl(name){return 'https://mc-heads.net/body/'+encodeURIComponent(String(name||''))+'/100';}
     function setPlayerHead(img,name){
       img.dataset.fallback='';
       img.onerror=()=>{
-        if(!img.dataset.fallback){img.dataset.fallback='1';img.src='https://mc-heads.net/avatar/'+encodeURIComponent(String(name||''))+'/128';}
+        if(!img.dataset.fallback){img.dataset.fallback='1';img.src='https://minotar.net/body/'+encodeURIComponent(String(name||''))+'/100';}
         else{img.style.visibility='hidden';}
       };
-      img.src=playerHeadUrl(name);
+      img.src=playerBodyUrl(name);
     }
     function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
     function safeTier(value){return tierPoints[value]===undefined?'Unranked':value;}
@@ -331,7 +347,7 @@
         document.getElementById('ranking').innerHTML=rows.length?rows.map((p,i)=>{
           const placeClass=p.rank===1?'gold':p.rank===2?'silver':p.rank===3?'bronze':'';
           const cells=p.tierInfo.map((item,index)=>overallTierCell(item,modes[index])).join('');
-          const head=playerHeadUrl(p.name);
+          const head=playerBodyUrl(p.name);
           const titleGemClass=p.title==='Combat Ace'?'ace':p.title==='Combat Specialist'?'specialist':p.title==='Combat Novice'?'novice':'';
           const playerSummary='<div class="overall-player-layout"><div class="overall-rank-banner '+placeClass+'"><span class="overall-rank-number">'+p.rank+'.</span><img class="overall-rank-head" src="'+head+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"></div><div class="overall-player-copy"><span class="overall-player-name">'+escapeHtml(p.name)+'</span><span class="overall-player-meta"><span class="overall-title-gem '+titleGemClass+'">◈</span><span class="overall-title-name">'+escapeHtml(p.title)+'</span><span class="overall-total-points">('+p.points+' points)</span></span></div></div>';
           return '<tr><td class="overall-player-cell player-cell" colspan="2" data-player-name="'+escapeHtml(p.name)+'" title="Profil von '+escapeHtml(p.name)+' öffnen">'+playerSummary+'</td>'+cells+'</tr>';
@@ -375,7 +391,7 @@
     }
     function tierPointsKey(tier){return tier;}
     function playerCell(player,head){
-      return '<div class="player"><img class="head" src="'+head+'" alt="Spielerkopf" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback=\'1\';this.src=\'https://mc-heads.net/avatar/'+encodeURIComponent(String(player.name||''))+'/64\';}else{this.style.visibility=\'hidden\';}"><span>'+escapeHtml(player.name)+'</span></div>';
+      return '<div class="player"><img class="head skin-body" src="'+head+'" alt="Minecraft-Skin von '+escapeHtml(player.name)+'" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback=\'1\';this.src=\'https://minotar.net/body/'+encodeURIComponent(String(player.name||''))+'/100\';}else{this.style.visibility=\'hidden\';}"><span>'+escapeHtml(player.name)+'</span></div>';
     }
     function overallTierCell(item,mode){
       const display=item.tier;
