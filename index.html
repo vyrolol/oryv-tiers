@@ -120,6 +120,7 @@
     .profile-head.rank-bronze{border-color:#cd9a6a;box-shadow:0 0 24px #cd9a6a55}
     .profile-name{font-size:29px;font-weight:1000;letter-spacing:.2px;margin:8px 0 0;z-index:1}
     .profile-region{display:inline-flex;align-items:center;margin-top:7px;padding:4px 11px;border-radius:999px;font-size:11px;font-weight:1000;letter-spacing:.8px;border:1px solid currentColor}
+    .profile-region[hidden]{display:none}
     .region-NA{color:#ff5555;background:#ff33331a;border-color:#ff555566}
     .region-EU{color:#55d889;background:#22c55e1a;border-color:#55d88966}
     .region-SE{color:#f4d34e;background:#eab3081a;border-color:#f4d34e66}
@@ -209,7 +210,7 @@
     .overall-tier-display .tier-LT3{color:#c18a5c;background:#382719}
     .overall-tier-display .tier-HT4,.overall-tier-display .tier-LT4,.overall-tier-display .tier-HT5,.overall-tier-display .tier-LT5{color:#7b8492;background:#202630;border:1px solid #3b424d}
     @media(max-width:760px){.overall-player-cell{min-width:300px!important;width:300px}.overall-rank-banner{width:112px;min-width:112px;height:62px;gap:4px;padding:0 7px}.overall-rank-number{width:36px;font-size:24px}.overall-rank-head{width:46px;height:62px}.overall-player-name{font-size:14px}.overall-player-meta{font-size:10px}}
-    .overall-tier-cell{padding:7px 5px}
+    .overall-tier-cell{padding:7px 1px!important;min-width:46px}
     .overall-tier-display{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:38px}
     .overall-tier-orb{width:34px;height:34px;display:flex;align-items:center;justify-content:center;position:relative;border:2px dashed #3c4656;border-radius:50%;background:#151c27;overflow:hidden}
     .overall-tier-orb img{width:22px;height:22px;object-fit:contain;image-rendering:pixelated;opacity:.38}
@@ -219,7 +220,7 @@
     .overall-potion-stack img{position:absolute;inset:0}
     .overall-potion-stack .overall-potion-overlay{filter:brightness(0) saturate(100%) invert(12%) sepia(95%) saturate(7496%) hue-rotate(355deg) brightness(104%) contrast(110%)}
     .overall-tier-display .tier{font-size:10px;padding:3px 6px;min-width:34px}
-    @media(max-width:560px){.profile-overlay{padding:10px}.profile-card{padding:38px 15px 20px;max-height:calc(100vh - 20px)}.profile-head{width:94px;height:94px}.profile-tiers{gap:4px;padding:9px 4px}.profile-tier-orb{width:32px;height:32px}.profile-tier-orb img{width:20px;height:20px}.profile-tier-label{font-size:9px;min-width:30px}.profile-placement{margin-top:26px}.profile-position-label{margin-top:24px}}
+    @media(max-width:560px){.profile-overlay{padding:10px}.profile-card{padding:38px 15px 20px;max-height:calc(100vh - 20px)}.profile-head{width:94px;height:94px}.profile-tiers{gap:2px;padding:7px 3px}.profile-tier-orb{width:32px;height:32px}.profile-tier-orb img{width:20px;height:20px}.profile-tier-label{font-size:9px;min-width:30px}.profile-placement{margin-top:26px}.profile-position-label{margin-top:24px}}
     @media(max-width:650px){.sitebar{width:calc(100% - 20px);min-height:70px}.brand-mark{width:38px;height:38px}.brand-name{font-size:17px}.brand-sub{font-size:8px}.search-wrap{width:min(220px,52vw)}.search{padding:9px 10px 9px 35px;font-size:13px}.wrap{width:calc(100% - 20px);padding-top:16px}header{padding-top:20px}.tablebox{border-radius:12px}.mode-btn{padding:8px 11px}}
     @media(max-width:390px){.brand-sub{letter-spacing:1.5px}.brand{gap:7px}.brand-mark{width:33px;height:33px}.brand-name{font-size:15px}.search-wrap{width:46vw}}
   </style>
