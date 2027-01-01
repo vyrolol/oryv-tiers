@@ -223,7 +223,36 @@
     @media(max-width:560px){.profile-overlay{padding:10px}.profile-card{padding:38px 15px 20px;max-height:calc(100vh - 20px)}.profile-head{width:94px;height:94px}.profile-tiers{gap:0;padding:5px 1px}.profile-tier-orb{width:32px;height:32px}.profile-tier-orb img{width:20px;height:20px}.profile-tier-label{font-size:9px;min-width:30px}.profile-placement{margin-top:26px}.profile-position-label{margin-top:24px}}
     @media(max-width:650px){.sitebar{width:calc(100% - 20px);min-height:70px}.brand-mark{width:38px;height:38px}.brand-name{font-size:17px}.brand-sub{font-size:8px}.search-wrap{width:min(220px,52vw)}.search{padding:9px 10px 9px 35px;font-size:13px}.wrap{width:calc(100% - 20px);padding-top:16px}header{padding-top:20px}.tablebox{border-radius:12px}.mode-btn{padding:8px 11px}}
     @media(max-width:390px){.brand-sub{letter-spacing:1.5px}.brand{gap:7px}.brand-mark{width:33px;height:33px}.brand-name{font-size:15px}.search-wrap{width:46vw}}
-  </style>
+  
+    /* Abgleich mit dem Referenzbild: eigene Region-Spalte und engere Tier-Spalten */
+    .overall-player-cell{min-width:420px!important;width:auto!important;text-align:left!important;white-space:normal!important}
+    .overall-region-heading{width:72px;text-align:center!important;padding-left:0!important;padding-right:0!important}
+    .overall-region-cell{width:72px;min-width:72px;text-align:center;vertical-align:middle;padding:8px 2px!important}
+    .overall-region-cell .region-badge{width:40px;height:40px;padding:0;border-radius:8px;font-size:16px;letter-spacing:0;line-height:1}
+    .overall-region-cell .region-empty{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;color:#5e6a7c;font-size:16px}
+    .overall-tier-cell{width:40px;min-width:40px!important;padding:5px 0!important}
+    .overall-tier-display{gap:0}
+    .overall-tier-display .tier{min-width:34px;padding:3px 4px}
+    @media(max-width:760px){
+      .overall-player-cell{min-width:300px!important;width:300px!important}
+      .overall-region-cell{width:60px;min-width:60px}
+      .overall-region-heading{width:60px}
+      .overall-tier-cell{width:40px;min-width:40px!important}
+    }
+    /* Im Profil steht die Region wie im Referenzbild direkt unter dem Titel */
+    .profile-region{display:block;width:100%;margin-top:7px;padding:0;border:0;border-radius:0;background:transparent;font-size:13px;font-weight:600;letter-spacing:0;color:#77869a;text-align:center}
+    .profile-region.region-NA,.profile-region.region-EU,.profile-region.region-SE{padding:0!important;border:0!important;background:transparent!important;color:#77869a!important}
+    .profile-tiers{grid-template-columns:repeat(9,minmax(34px,40px));justify-content:space-between}
+    .profile-tier{width:40px}
+    .profile-tier-orb{width:34px;height:34px}
+    .profile-tier-orb img{width:22px;height:22px}
+    .profile-tier-label{min-width:34px}
+    @media(max-width:560px){
+      .profile-tiers{grid-template-columns:repeat(9,minmax(32px,36px))}
+      .profile-tier{width:36px}
+      .profile-tier-orb{width:32px;height:32px}
+    }
+</style>
 </head>
 <body>
   <nav class="sitebar" aria-label="Hauptnavigation">
@@ -279,8 +308,8 @@
       <button class="profile-close" id="profileClose" type="button" aria-label="Profil schließen">×</button>
       <img class="profile-head" id="profileHead" src="" alt="Minecraft-Skin">
       <div class="profile-name" id="profileName"></div>
-      <div class="profile-region" id="profileRegion" hidden></div>
       <div class="profile-title" id="profileTitle"></div>
+      <div class="profile-region" id="profileRegion" hidden></div>
       <a class="profile-name-link" id="profileNameLink" href="#" target="_blank" rel="noopener noreferrer">NameMC ↗</a>
       <div class="profile-position-label">POSITION</div>
       <div class="profile-placement" id="profilePlacement"></div>
@@ -356,7 +385,7 @@
         rows.forEach(p=>{if(lastOverallPoints===null||p.points!==lastOverallPoints)overallRank++;p.rank=overallRank;lastOverallPoints=p.points;});
         document.getElementById('viewTitle').innerHTML='<span class="mode-heading"><span class="overall-icon" aria-hidden="true">🏆</span>Overall</span> Tierlist';
         document.querySelector('table').classList.add('overall-ranking');
-        document.getElementById('tableHead').innerHTML='<tr><th colspan="2"># &nbsp;&nbsp;&nbsp; PLAYER</th><th colspan="9">TIERS</th></tr>';
+        document.getElementById('tableHead').innerHTML='<tr><th># &nbsp;&nbsp;&nbsp; PLAYER</th><th class="overall-region-heading">REGION</th><th colspan="9">TIERS</th></tr>';
         document.querySelector('table').style.minWidth='1080px';
         document.getElementById('count').textContent=rows.length+' Spieler · Gesamtpunkte';
         document.getElementById('ranking').innerHTML=rows.length?rows.map((p,i)=>{
@@ -365,10 +394,10 @@
           const head=playerBodyUrl(p.name);
           const titleGemClass=p.title==='Combat Ace'?'ace':p.title==='Combat Specialist'?'specialist':p.title==='Combat Novice'?'novice':'';
           const region=String(p.region||'').toUpperCase();
-          const regionBadge=['NA','EU','SE'].includes(region)?'<span class="region-badge region-'+region+'">'+region+'</span>':'';
-          const playerSummary='<div class="overall-player-layout"><div class="overall-rank-banner '+placeClass+'"><span class="overall-rank-number">'+p.rank+'.</span><img class="overall-rank-head" src="'+head+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"></div><div class="overall-player-copy"><div class="overall-player-name-line"><span class="overall-player-name">'+escapeHtml(p.name)+'</span>'+regionBadge+'</div><span class="overall-player-meta"><span class="overall-title-gem '+titleGemClass+'">◈</span><span class="overall-title-name">'+escapeHtml(p.title)+'</span><span class="overall-total-points">('+p.points+' points)</span></span></div></div>';
-          return '<tr><td class="overall-player-cell player-cell" colspan="2" data-player-name="'+escapeHtml(p.name)+'" title="Profil von '+escapeHtml(p.name)+' öffnen">'+playerSummary+'</td>'+cells+'</tr>';
-        }).join(''):'<tr><td colspan="13" class="empty">Keine Spieler gefunden.</td></tr>';
+          const regionBadge=['NA','EU','SE'].includes(region)?'<span class="region-badge region-'+region+'">'+region+'</span>':'<span class="region-empty">—</span>';
+          const playerSummary='<div class="overall-player-layout"><div class="overall-rank-banner '+placeClass+'"><span class="overall-rank-number">'+p.rank+'.</span><img class="overall-rank-head" src="'+head+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"></div><div class="overall-player-copy"><div class="overall-player-name-line"><span class="overall-player-name">'+escapeHtml(p.name)+'</span></div><span class="overall-player-meta"><span class="overall-title-gem '+titleGemClass+'">◈</span><span class="overall-title-name">'+escapeHtml(p.title)+'</span><span class="overall-total-points">('+p.points+' points)</span></span></div></div>';
+          return '<tr><td class="overall-player-cell player-cell" data-player-name="'+escapeHtml(p.name)+'" title="Profil von '+escapeHtml(p.name)+' öffnen">'+playerSummary+'</td><td class="overall-region-cell">'+regionBadge+'</td>'+cells+'</tr>';
+        }).join(''):'<tr><td colspan="11" class="empty">Keine Spieler gefunden.</td></tr>';
       }else{
         document.querySelector('table').style.display='none';
         const tierColumns=document.getElementById('tierColumns');
