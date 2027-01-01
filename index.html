@@ -58,9 +58,16 @@
     .tier-column-4 .tier-column-heading{color:#858B96;background:#858B9612}
     .tier-column-5 .tier-column-heading{color:#555B66;background:#555B6618}
     .tier-column-list{display:flex;flex-direction:column}
-    .tier-player{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:0;border-bottom:1px solid #ffffff0c;background:transparent;color:var(--text);text-align:left;font:800 12px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s}
+    .tier-player{position:relative;display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px 9px 13px;border:0;border-bottom:1px solid #ffffff0c;background:transparent;color:var(--text);text-align:left;font:800 12px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s}
     .tier-player:last-child{border-bottom:0}
+    .tier-player::before{content:"";position:absolute;left:0;top:5px;bottom:5px;width:3px;border-radius:0 4px 4px 0;background:#303846;transition:background .15s,box-shadow .15s}
+    .tier-player.region-NA::before{background:#ff5555}
+    .tier-player.region-EU::before{background:#55d889}
+    .tier-player.region-SE::before{background:#f4d34e}
     .tier-player:hover{background:#a855f722}
+    .tier-player.region-NA:hover::before{box-shadow:0 0 10px #ff555588}
+    .tier-player.region-EU:hover::before{box-shadow:0 0 10px #55d88988}
+    .tier-player.region-SE:hover::before{box-shadow:0 0 10px #f4d34e88}
     .tier-player .head{width:30px;height:30px;flex:none}
     .tier-player .player{min-width:0;gap:8px}
     .tier-player .player span{overflow:hidden;text-overflow:ellipsis}
@@ -429,9 +436,11 @@
             const tierB=getTierInfo(b,activeMode).tier;
             return tierPoints[tierPointsKey(tierB)]-tierPoints[tierPointsKey(tierA)]||String(a.name||'').localeCompare(String(b.name||''),'de');
           });
-          const playersHtml=groupPlayers.length?groupPlayers.map(p=>
-            '<button type="button" class="tier-player player-cell" data-player-name="'+escapeHtml(p.name)+'" title="Profil von '+escapeHtml(p.name)+' öffnen">'+playerCell(p,playerBodyUrl(p.name))+'</button>'
-          ).join(''):'<div class="tier-column-empty">Noch keine Spieler</div>';
+          const playersHtml=groupPlayers.length?groupPlayers.map(p=>{
+            const region=String(p.region||'').toUpperCase();
+            const regionClass=['NA','EU','SE'].includes(region)?' region-'+region:'';
+            return '<button type="button" class="tier-player player-cell'+regionClass+'" data-player-name="'+escapeHtml(p.name)+'" title="Profil von '+escapeHtml(p.name)+' öffnen">'+playerCell(p,playerBodyUrl(p.name))+'</button>';
+          }).join(''):'<div class="tier-column-empty">Noch keine Spieler</div>';
           const trophy=group.className==='tier-column-1'?'<span class="tier-trophy tier-trophy-1" title="Goldtrophäe" aria-label="Goldtrophäe">🏆</span>':group.className==='tier-column-2'?'<span class="tier-trophy tier-trophy-2" title="Silbertrophäe" aria-label="Silbertrophäe">🏆</span>':group.className==='tier-column-3'?'<span class="tier-trophy tier-trophy-3" title="Bronzetrophäe" aria-label="Bronzetrophäe">🏆</span>':'';
           return '<section class="tier-column '+group.className+'"><div class="tier-column-heading">'+group.label+' '+trophy+'</div><div class="tier-column-list">'+playersHtml+'</div></section>';
         }).join('');
