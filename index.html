@@ -134,8 +134,8 @@
     .profile-rank-overall{font-size:17px;color:#f5f7fb}
     .profile-rank-points{font-size:14px;color:#aab6c7;font-weight:600}
     .profile-tiers-label{width:100%;margin:26px 0 10px;color:#aab6c7;font-size:14px;font-weight:800;letter-spacing:.5px;z-index:1}
-    .profile-tiers{width:100%;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;padding:8px 4px 7px;border:1px solid #354052;border-radius:11px;background:#171e29;z-index:1}
-    .profile-tier{min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px}
+    .profile-tiers{width:100%;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:0;padding:6px 1px 5px;border:1px solid #354052;border-radius:11px;background:#171e29;z-index:1}
+    .profile-tier{min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px}
     .profile-tier-orb{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border:2px dashed #3c4656;border-radius:50%;background:#151c27;overflow:hidden}
     .profile-tier-orb img{width:24px;height:24px;object-fit:contain;image-rendering:pixelated;opacity:.38}.profile-tier-orb .profile-potion-overlay{position:absolute;inset:0;filter:brightness(0) saturate(100%) invert(12%) sepia(95%) saturate(7496%) hue-rotate(355deg) brightness(104%) contrast(110%)}.profile-tier-orb .profile-potion-stack{position:relative;width:24px;height:24px;display:inline-block}
     .profile-tier.ranked .profile-tier-orb{border-style:solid;border-color:#8b5cf6;background:#211b2c;box-shadow:0 0 10px #8b5cf622}
@@ -197,8 +197,8 @@
     .overall-title-gem.ace{color:#e65a9c}.overall-title-gem.specialist{color:#a855f7}.overall-title-gem.novice{color:#d8b4fe}
     .overall-title-name{font-weight:750;color:#c1cad8}
     .overall-total-points{color:#68778b}
-    .overall-tier-cell{padding:7px 1px!important;min-width:46px}
-    .overall-tier-display{gap:3px;min-width:0}
+    .overall-tier-cell{padding:6px 0!important;min-width:40px}
+    .overall-tier-display{gap:0;min-width:0}
     .overall-tier-orb{width:34px;height:34px;border-color:#263244;background:#101722}
     .overall-tier-display.ranked .overall-tier-orb{border-color:#344254;background:#101722;box-shadow:none}
     .overall-tier-display .tier{font-size:11px;padding:3px 5px;min-width:33px;border-radius:6px}
@@ -211,7 +211,7 @@
     .overall-tier-display .tier-HT4,.overall-tier-display .tier-LT4,.overall-tier-display .tier-HT5,.overall-tier-display .tier-LT5{color:#7b8492;background:#202630;border:1px solid #3b424d}
     @media(max-width:760px){.overall-player-cell{min-width:300px!important;width:300px}.overall-rank-banner{width:112px;min-width:112px;height:62px;gap:4px;padding:0 7px}.overall-rank-number{width:36px;font-size:24px}.overall-rank-head{width:46px;height:62px}.overall-player-name{font-size:14px}.overall-player-meta{font-size:10px}}
     .overall-tier-cell{padding:7px 1px!important;min-width:46px}
-    .overall-tier-display{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:38px}
+    .overall-tier-display{display:flex;flex-direction:column;align-items:center;gap:0;min-width:0}
     .overall-tier-orb{width:34px;height:34px;display:flex;align-items:center;justify-content:center;position:relative;border:2px dashed #3c4656;border-radius:50%;background:#151c27;overflow:hidden}
     .overall-tier-orb img{width:22px;height:22px;object-fit:contain;image-rendering:pixelated;opacity:.38}
     .overall-tier-display.ranked .overall-tier-orb{border-style:solid;border-color:#8b5cf6;background:#211b2c;box-shadow:0 0 10px #8b5cf622}
@@ -220,7 +220,7 @@
     .overall-potion-stack img{position:absolute;inset:0}
     .overall-potion-stack .overall-potion-overlay{filter:brightness(0) saturate(100%) invert(12%) sepia(95%) saturate(7496%) hue-rotate(355deg) brightness(104%) contrast(110%)}
     .overall-tier-display .tier{font-size:10px;padding:3px 6px;min-width:34px}
-    @media(max-width:560px){.profile-overlay{padding:10px}.profile-card{padding:38px 15px 20px;max-height:calc(100vh - 20px)}.profile-head{width:94px;height:94px}.profile-tiers{gap:2px;padding:7px 3px}.profile-tier-orb{width:32px;height:32px}.profile-tier-orb img{width:20px;height:20px}.profile-tier-label{font-size:9px;min-width:30px}.profile-placement{margin-top:26px}.profile-position-label{margin-top:24px}}
+    @media(max-width:560px){.profile-overlay{padding:10px}.profile-card{padding:38px 15px 20px;max-height:calc(100vh - 20px)}.profile-head{width:94px;height:94px}.profile-tiers{gap:0;padding:5px 1px}.profile-tier-orb{width:32px;height:32px}.profile-tier-orb img{width:20px;height:20px}.profile-tier-label{font-size:9px;min-width:30px}.profile-placement{margin-top:26px}.profile-position-label{margin-top:24px}}
     @media(max-width:650px){.sitebar{width:calc(100% - 20px);min-height:70px}.brand-mark{width:38px;height:38px}.brand-name{font-size:17px}.brand-sub{font-size:8px}.search-wrap{width:min(220px,52vw)}.search{padding:9px 10px 9px 35px;font-size:13px}.wrap{width:calc(100% - 20px);padding-top:16px}header{padding-top:20px}.tablebox{border-radius:12px}.mode-btn{padding:8px 11px}}
     @media(max-width:390px){.brand-sub{letter-spacing:1.5px}.brand{gap:7px}.brand-mark{width:33px;height:33px}.brand-name{font-size:15px}.search-wrap{width:46vw}}
   </style>
