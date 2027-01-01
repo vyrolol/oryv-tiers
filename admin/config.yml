@@ -19,6 +19,15 @@ collections:
     identifier_field: name
     fields:
       - { name: name, label: Minecraft-Name, widget: string }
+      - name: region
+        label: Region
+        widget: select
+        options:
+          - { label: Nicht festgelegt, value: '' }
+          - { label: NA, value: NA }
+          - { label: EU, value: EU }
+          - { label: SE, value: SE }
+        default: ''
       - name: crystal
         label: Crystal – aktuelles Tier
         widget: select
