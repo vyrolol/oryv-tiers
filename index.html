@@ -472,7 +472,9 @@
         const itemImage=icon?(icon.overlay?'<span class="profile-potion-stack"><img src="'+icon.url+'" alt="" loading="lazy"><img class="profile-potion-overlay" src="'+icon.overlay+'" alt="" loading="lazy"></span>':'<img src="'+icon.url+'" alt="" loading="lazy">'):'';
         const ranked=display!=='Unranked'?' ranked':'';
         const shown=display==='Unranked'?'–':display;
-        return '<div class="profile-tier'+ranked+'" title="'+escapeHtml(modeNames[mode]+' · '+label)+'"><div class="profile-tier-orb tier-'+display+'" data-tooltip="'+escapeHtml(tip)+'">'+itemImage+'</div><div class="profile-tier-label tier-'+display+'">'+shown+'</div></div>';
+        const orbBorder=({HT1:'#F7D76A',LT1:'#B8860B',HT2:'#C0C7D1',LT2:'#7D8794',HT3:'#CD9A6A',LT3:'#8C5A35',HT4:'#555B66',LT4:'#555B66',HT5:'#555B66',LT5:'#555B66'})[display]||'#3c4656';
+        const orbStyle=display==='Unranked'?'':' style="border-color:'+orbBorder+';box-shadow:0 0 10px '+orbBorder+'55"';
+        return '<div class="profile-tier'+ranked+'" title="'+escapeHtml(modeNames[mode]+' · '+label)+'"><div class="profile-tier-orb tier-'+display+'"'+orbStyle+' data-tooltip="'+escapeHtml(tip)+'">'+itemImage+'</div><div class="profile-tier-label tier-'+display+'">'+shown+'</div></div>';
       }).join('');
       profileOverlay.classList.add('open');
       document.body.style.overflow='hidden';
