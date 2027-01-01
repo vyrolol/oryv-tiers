@@ -45,6 +45,23 @@
     .player-cell:hover .player span{color:#d8b4fe;text-decoration:underline;text-decoration-color:#a855f7;text-underline-offset:3px}
     .player{display:flex;align-items:center;gap:10px;font-weight:800}
     .head{width:36px;height:36px;image-rendering:pixelated;border-radius:7px;background:#ffffff10}
+    .tier-columns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:14px;min-width:900px}
+    .tier-columns[hidden]{display:none}
+    .tier-column{min-width:0;overflow:hidden;border:1px solid #ffffff18;border-radius:12px;background:#ffffff05}
+    .tier-column-heading{text-align:center;padding:12px 6px;font-size:13px;font-weight:1000;letter-spacing:.8px;border-bottom:1px solid #ffffff16}
+    .tier-column-1 .tier-column-heading{color:#F7D76A;background:#F7D76A12}
+    .tier-column-2 .tier-column-heading{color:#C0C7D1;background:#C0C7D112}
+    .tier-column-3 .tier-column-heading{color:#CD9A6A;background:#CD9A6A12}
+    .tier-column-4 .tier-column-heading{color:#858B96;background:#858B9612}
+    .tier-column-5 .tier-column-heading{color:#555B66;background:#555B6618}
+    .tier-column-list{display:flex;flex-direction:column}
+    .tier-player{display:flex;align-items:center;gap:9px;width:100%;padding:9px 10px;border:0;border-bottom:1px solid #ffffff0c;background:transparent;color:var(--text);text-align:left;font:800 12px Inter,system-ui,sans-serif;cursor:pointer;transition:background .15s}
+    .tier-player:last-child{border-bottom:0}
+    .tier-player:hover{background:#a855f722}
+    .tier-player .head{width:30px;height:30px;flex:none}
+    .tier-player .player{min-width:0;gap:8px}
+    .tier-player .player span{overflow:hidden;text-overflow:ellipsis}
+    .tier-column-empty{padding:18px 8px;text-align:center;color:#71677e;font-size:11px}
     .tier{display:inline-flex;align-items:center;justify-content:center;min-width:48px;padding:5px 7px;border-radius:7px;border:1px solid;font-weight:950;font-size:12px}
     .tier-HT1{color:#F7D76A;background:#F7D76A1a;border-color:#F7D76A88}
     .tier-LT1{color:#B8860B;background:#B8860B22;border-color:#B8860B88}
@@ -146,6 +163,7 @@
         <thead id="tableHead"></thead>
         <tbody id="ranking"><tr><td class="empty">Rangliste wird geladen …</td></tr></tbody>
       </table>
+      <div id="tierColumns" class="tier-columns" hidden></div>
     </div>
     <div class="footer"><span>ORYVCPVP · Custom Tierlists</span><a href="./admin/">Admin-Bereich ↗</a></div>
   </main>
@@ -222,6 +240,8 @@
         return {...p,tierInfo,points,title:getTitle(points)};
       });
       if(activeMode==='overall'){
+        document.querySelector('table').style.display='';
+        document.getElementById('tierColumns').hidden=true;
         rows.sort((a,b)=>b.points-a.points||String(a.name||'').localeCompare(String(b.name||''),'de'));
         let overallRank=0,lastOverallPoints=null;
         rows.forEach(p=>{if(lastOverallPoints===null||p.points!==lastOverallPoints)overallRank++;p.rank=overallRank;lastOverallPoints=p.points;});
@@ -236,23 +256,38 @@
           return '<tr><td class="place '+placeClass+'">#'+p.rank+'</td><td class="player-cell" data-player-name="'+escapeHtml(p.name)+'" title="Profil von '+escapeHtml(p.name)+' öffnen">'+playerCell(p,head)+'</td>'+cells+'<td class="points">'+p.points+'</td><td><span class="title '+titleClass(p.title)+'" data-tooltip="'+escapeHtml(titleTooltip(p.title))+'">'+p.title+'</span></td></tr>';
         }).join(''):'<tr><td colspan="13" class="empty">Keine Spieler gefunden.</td></tr>';
       }else{
-        rows.sort((a,b)=>tierPoints[b.tierInfo[modes.indexOf(activeMode)].pointsTier]-tierPoints[a.tierInfo[modes.indexOf(activeMode)].pointsTier]||String(a.name||'').localeCompare(String(b.name||''),'de'));
-        let modeRank=0,lastModeScore=null;
-        rows.forEach(p=>{const score=tierPoints[p.tierInfo[modes.indexOf(activeMode)].pointsTier];if(lastModeScore===null||score!==lastModeScore)modeRank++;p.rank=modeRank;lastModeScore=score;});
+        document.querySelector('table').style.display='none';
+        const tierColumns=document.getElementById('tierColumns');
+        tierColumns.hidden=false;
         document.getElementById('viewTitle').innerHTML=modeHeading(activeMode)+' Tierlist';
-        document.getElementById('tableHead').innerHTML='<tr><th>Platz</th><th>Spieler</th><th>'+modeNames[activeMode]+' Tier</th><th>Punkte</th></tr>';
-        document.querySelector('table').style.minWidth='620px';
-        document.getElementById('count').textContent=rows.length+' Spieler · '+modeNames[activeMode]+'-Punkte';
-        document.getElementById('ranking').innerHTML=rows.length?rows.map((p,i)=>{
+        const tierGroups=[
+          {label:'Tier 1',className:'tier-column-1',tiers:['HT1','LT1']},
+          {label:'Tier 2',className:'tier-column-2',tiers:['HT2','LT2']},
+          {label:'Tier 3',className:'tier-column-3',tiers:['HT3','LT3']},
+          {label:'Tier 4',className:'tier-column-4',tiers:['HT4','LT4']},
+          {label:'Tier 5',className:'tier-column-5',tiers:['HT5','LT5']}
+        ];
+        const rankedPlayers=rows.filter(p=>{
           const info=getTierInfo(p,activeMode);
-          const score=tierPoints[info.pointsTier];
-          const placeClass=p.rank===1?'gold':p.rank===2?'silver':p.rank===3?'bronze':'';
-          const head=playerHeadUrl(p.name);
-          return '<tr><td class="place '+placeClass+'">#'+p.rank+'</td><td class="player-cell" data-player-name="'+escapeHtml(p.name)+'" title="Profil von '+escapeHtml(p.name)+' öffnen">'+playerCell(p,head)+'</td>'+tierCell(info,true)+'<td class="points">'+score+'</td></tr>';
-        }).join(''):'<tr><td colspan="4" class="empty">Keine Spieler gefunden.</td></tr>';
+          return info.status!=='retired'&&info.tier!=='Unranked';
+        });
+        document.getElementById('count').textContent=rankedPlayers.length+' gerankte Spieler · '+modeNames[activeMode];
+        tierColumns.innerHTML=tierGroups.map(group=>{
+          const groupPlayers=rankedPlayers.filter(p=>group.tiers.includes(getTierInfo(p,activeMode).tier));
+          groupPlayers.sort((a,b)=>{
+            const tierA=getTierInfo(a,activeMode).tier;
+            const tierB=getTierInfo(b,activeMode).tier;
+            return tierPoints[tierPointsKey(tierB)]-tierPoints[tierPointsKey(tierA)]||String(a.name||'').localeCompare(String(b.name||''),'de');
+          });
+          const playersHtml=groupPlayers.length?groupPlayers.map(p=>
+            '<button type="button" class="tier-player player-cell" data-player-name="'+escapeHtml(p.name)+'" title="Profil von '+escapeHtml(p.name)+' öffnen">'+playerCell(p,playerHeadUrl(p.name))+'</button>'
+          ).join(''):'<div class="tier-column-empty">Noch keine Spieler</div>';
+          return '<section class="tier-column '+group.className+'"><div class="tier-column-heading">'+group.label+'</div><div class="tier-column-list">'+playersHtml+'</div></section>';
+        }).join('');
       }
       document.querySelectorAll('.mode-btn').forEach(button=>button.classList.toggle('active',button.dataset.mode===activeMode));
     }
+    function tierPointsKey(tier){return tier;}
     function playerCell(player,head){
       return '<div class="player"><img class="head" src="'+head+'" alt="Spielerkopf" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback=\'1\';this.src=\'https://mc-heads.net/avatar/'+encodeURIComponent(String(player.name||''))+'/64\';}else{this.style.visibility=\'hidden\';}"><span>'+escapeHtml(player.name)+'</span></div>';
     }
@@ -269,12 +304,14 @@
     hoverTip.style.cssText='position:fixed;left:0;top:0;z-index:100010;pointer-events:none;padding:8px 14px;border:1px solid #a855f7;border-radius:8px;background:#171124;color:#f7f1ff;font:800 12px Inter,system-ui,sans-serif;box-shadow:0 6px 24px #0009;white-space:pre-line;text-align:center;line-height:1.5;opacity:0;transform:translate(-50%,12px);transition:opacity .18s ease,transform .18s ease';
     document.body.appendChild(hoverTip);
     const ranking=document.getElementById('ranking');
-    ranking.addEventListener('click',event=>{
+    function handlePlayerClick(event){
       const cell=event.target.closest('.player-cell[data-player-name]');
       if(!cell)return;
       const player=allPlayers.find(item=>String(item.name||'')===cell.dataset.playerName);
       if(player)openPlayerProfile(player);
-    });
+    }
+    ranking.addEventListener('click',handlePlayerClick);
+    document.getElementById('tierColumns').addEventListener('click',handlePlayerClick);
     ranking.addEventListener('pointerover',event=>{
       const tier=event.target.closest('.tier');
       if(!tier)return;
