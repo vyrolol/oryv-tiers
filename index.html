@@ -257,6 +257,7 @@
       return '<div class="player"><img class="head" src="'+head+'" alt="Spielerkopf" loading="lazy" onerror="if(!this.dataset.fallback){this.dataset.fallback=\'1\';this.src=\'https://mc-heads.net/avatar/'+encodeURIComponent(String(player.name||''))+'/64\';}else{this.style.visibility=\'hidden\';}"><span>'+escapeHtml(player.name)+'</span></div>';
     }
     function tierCell(item,showEffective){
+      if(showEffective&&item.status==='retired')return '<td></td>';
       const displayTier=showEffective?item.effectiveTier:item.tier;
       const hoverTier=item.status==='peak'?item.peak:item.tier;
       const hoverLabel=item.status==='peak'?'Peak '+hoverTier:item.status==='retired'?'Retired '+item.tier:hoverTier;
