@@ -400,8 +400,8 @@
       document.getElementById('profileTiers').innerHTML=infos.map(({mode,info})=>{
         const display=info.effectiveTier;
         const hoverTier=info.status==='peak'?info.peak:info.tier;
-        const label=info.status==='peak'?'Spitze '+hoverTier:info.status==='retired'?'Ehemalig '+info.tier:hoverTier;
-        const tip=modeNames[mode]+' · '+label+'\n'+tierPoints[hoverTier]+' Punkte';
+        const label=info.status==='peak'?'Peak '+hoverTier:info.status==='retired'?'Retired '+info.tier:hoverTier;
+        const tip=label+'\n'+tierPoints[hoverTier]+' Punkte';
         const icon=modeIconSources[mode];
         const itemImage=icon?(icon.overlay?'<span class="profile-potion-stack"><img src="'+icon.url+'" alt="" loading="lazy"><img class="profile-potion-overlay" src="'+icon.overlay+'" alt="" loading="lazy"></span>':'<img src="'+icon.url+'" alt="" loading="lazy">'):'';
         const ranked=display!=='Unranked'?' ranked':'';
