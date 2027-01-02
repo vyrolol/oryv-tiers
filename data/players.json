@@ -466,6 +466,7 @@
   },
   {
     "name": "Mr_sitreix_",
+    "region": "NA",
     "crystal": "Unranked",
     "crystal_status": "standard",
     "crystal_peak": "Unranked",
@@ -492,8 +493,7 @@
     "nethpot_peak": "Unranked",
     "bow": "Unranked",
     "bow_status": "standard",
-    "bow_peak": "Unranked",
-    "region": "EU"
+    "bow_peak": "Unranked"
   },
   {
     "name": "CaptainNoob86",
