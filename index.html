@@ -201,8 +201,14 @@
     .overall-player-name-line{display:flex;align-items:center;gap:7px;min-width:0}
     .region-badge{display:inline-flex;align-items:center;justify-content:center;flex:none;padding:2px 7px;border:1px solid currentColor;border-radius:999px;font-size:9px;font-weight:1000;letter-spacing:.6px;line-height:1.35}
     .overall-player-meta{display:flex;align-items:center;gap:5px;color:#9aa8bb;font-size:12px;white-space:nowrap}
-    .overall-title-gem{font-size:17px;line-height:1;color:#f4c84a;text-shadow:0 1px 5px #f4c84a55}
-    .overall-title-gem.ace{color:#e65a9c}.overall-title-gem.specialist{color:#a855f7}.overall-title-gem.novice{color:#d8b4fe}
+    .overall-title-gem{display:inline-block;font-size:17px;line-height:1;color:#92929b;text-shadow:0 1px 5px #92929b66;transition:color .2s,text-shadow .2s}
+    .overall-title-gem.rookie{color:#92929b;text-shadow:0 0 6px #92929b66}
+    .overall-title-gem.novice{color:#5b21b6;text-shadow:0 0 7px #5b21b666}
+    .overall-title-gem.cadet{color:#7e22ce;text-shadow:0 0 7px #7e22ce66}
+    .overall-title-gem.specialist{color:#c4a1ff;text-shadow:0 0 8px #c4a1ff88}
+    .overall-title-gem.ace{color:#ef4444;text-shadow:0 0 8px #ef444488}
+    .overall-title-gem.master{color:#f5b82e;text-shadow:0 0 9px #f5b82e88}
+    .overall-title-gem.grandmaster{color:#8be9ff;text-shadow:0 0 5px #8be9ff,0 0 12px #38cfff,0 0 20px #38cfffaa}
     .overall-title-name{font-weight:750;color:#c1cad8}
     .overall-total-points{color:#68778b}
     .overall-tier-cell{padding:6px 0!important;min-width:40px}
@@ -407,7 +413,7 @@
           const placeClass=p.rank===1?'gold':p.rank===2?'silver':p.rank===3?'bronze':'';
           const cells=p.tierInfo.map((item,index)=>overallTierCell(item,modes[index])).join('');
           const head=playerBodyUrl(p.name);
-          const titleGemClass=p.title==='Combat Ace'?'ace':p.title==='Combat Specialist'?'specialist':p.title==='Combat Novice'?'novice':'';
+          const titleGemClass=({'Rookie':'rookie','Combat Novice':'novice','Combat Cadet':'cadet','Combat Specialist':'specialist','Combat Ace':'ace','Combat Master':'master','Combat Grandmaster':'grandmaster'})[p.title]||'';
           const region=String(p.region||'').toUpperCase();
           const regionBadge=['NA','EU','SE'].includes(region)?'<span class="region-badge region-'+region+'">'+region+'</span>':'<span class="region-empty">—</span>';
           const playerSummary='<div class="overall-player-layout"><div class="overall-rank-banner '+placeClass+'"><span class="overall-rank-number">'+p.rank+'.</span><img class="overall-rank-head" src="'+head+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"></div><div class="overall-player-copy"><div class="overall-player-name-line"><span class="overall-player-name">'+escapeHtml(p.name)+'</span></div><span class="overall-player-meta"><span class="overall-title-gem '+titleGemClass+'">◈</span><span class="overall-title-name">'+escapeHtml(p.title)+'</span><span class="overall-total-points">('+p.points+' points)</span></span></div></div>';
